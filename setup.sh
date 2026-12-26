@@ -445,12 +445,11 @@ if should_link code; then
   done
 
   if [[ "$PROFILE" != "mac" ]]; then
-    for linux_file in \
-      .config/code-flags.conf \
-      .config/antigravity-ide-flags.conf \
-      .local/share/applications/code.desktop \
-      .local/share/applications/antigravity-ide.desktop; do
-      link_file_to "$DOTFILES_DIR/code/$linux_file" "$HOME_DIR/$linux_file" "$linux_file"
+    for editor in code antigravity-ide; do
+      command -v "$editor" >/dev/null 2>&1 || continue
+      for editor_file in ".config/$editor-flags.conf" ".local/share/applications/$editor.desktop"; do
+        link_file_to "$DOTFILES_DIR/code/$editor_file" "$HOME_DIR/$editor_file" "$editor_file"
+      done
     done
   fi
 fi
