@@ -154,6 +154,12 @@ elif [[ -s /usr/share/nvm/nvm.sh ]]; then
   source /usr/share/nvm/nvm.sh
 fi
 
+# fnm
+add_to_path "$HOME/.local/share/fnm"
+if command -v fnm >/dev/null 2>&1; then
+  eval "$(fnm env --shell zsh)"
+fi
+
 # PNPM
 export PNPM_HOME="$HOME/.local/share/pnpm"
 add_to_path "$PNPM_HOME"
