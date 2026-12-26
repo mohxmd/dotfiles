@@ -13,7 +13,6 @@ cweijan.vscode-postgresql-client2
 dbaeumer.vscode-eslint
 denoland.vscode-deno
 dereckdamphouse.atom-just-black
-dsznajder.es7-react-js-snippets
 dustypomerleau.rust-syntax
 ecmel.vscode-html-css
 esbenp.prettier-vscode
