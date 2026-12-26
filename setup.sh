@@ -399,6 +399,9 @@ if should_link kde; then
   link_file_to "$DOTFILES_DIR/kde/.local/share/plasma" "$HOME_DIR/.local/share/plasma" ".local/share/plasma"
   link_file_to "$DOTFILES_DIR/kde/.local/share/color-schemes" "$HOME_DIR/.local/share/color-schemes" ".local/share/color-schemes"
   link_file_to "$DOTFILES_DIR/kde/.local/share/konsole" "$HOME_DIR/.local/share/konsole" ".local/share/konsole"
+  if [[ "$DRY_RUN" != "true" ]] && command -v kwriteconfig6 >/dev/null 2>&1; then
+    kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile Buraq.profile
+  fi
   link_file_to "$DOTFILES_DIR/kde/.local/share/org.kde.syntax-highlighting" \
                "$HOME_DIR/.local/share/org.kde.syntax-highlighting" \
                ".local/share/org.kde.syntax-highlighting"

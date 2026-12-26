@@ -1,23 +1,18 @@
-# ==============================================================================
-# KDE Plasma 6 Global Shortcuts Configuration
-# Harmonized with Hyprland keybinding conventions for cross-desktop muscle memory
-# ==============================================================================
-
 [kwin]
-# --- Window Management (Matches Hyprland) ---
+# Window Management (Matches Hyprland)
 Window Close=Meta+Q,Alt+F4,Close Window
 Kill Window=Meta+Shift+Q,none,Kill Window
 Window Maximize=Meta+M,none,Maximize Window
 Window Fullscreen=Meta+F,none,Make Window Fullscreen
 Window Minimize=Meta+N,none,Minimize Window
 
-# --- Navigation & Focus (Super + Arrows) ---
+# Navigation & Focus (Super + Arrows)
 Switch Window Left=Meta+Left,none,Switch to Window to the Left
 Switch Window Right=Meta+Right,none,Switch to Window to the Right
 Switch Window Up=Meta+Up,none,Switch to Window to the Top
 Switch Window Down=Meta+Down,none,Switch to Window to the Bottom
 
-# --- Window Quick Tiling (Super + Shift + Arrows) ---
+# Window Quick Tiling (Super + Shift + Arrows)
 Window Quick Tile Left=Meta+Shift+Left,none,Quick Tile Window to the Left
 Window Quick Tile Right=Meta+Shift+Right,none,Quick Tile Window to the Right
 Window Quick Tile Top=Meta+Shift+Up,none,Quick Tile Window to the Top
@@ -27,7 +22,7 @@ Edit Tiles=Meta+T,none,Toggle Tiling Editor
 Window to Previous Screen=none,Meta+Shift+Left,Move Window to Previous Screen
 Window to Next Screen=none,Meta+Shift+Right,Move Window to Next Screen
 
-# --- Workspaces & Desktop Navigation ---
+# Workspaces & Desktop Navigation
 Switch to Desktop 1=Meta+1,none,Switch to Desktop 1
 Switch to Desktop 2=Meta+2,none,Switch to Desktop 2
 Switch to Desktop 3=Meta+3,none,Switch to Desktop 3
@@ -39,40 +34,38 @@ Window to Desktop 3=Meta+Shift+3,none,Window to Desktop 3
 Window to Desktop 4=Meta+Shift+4,none,Window to Desktop 4
 Window to Desktop 5=Meta+Shift+5,none,Window to Desktop 5
 
-# --- Shell Views & Overviews ---
+# Shell Views & Overviews
 Overview=Meta+W,none,Toggle Overview
 Show Desktop=Meta+D,none,Show Desktop
 Walk Through Windows=Alt+Tab,none,Walk Through Windows
 Walk Through Windows (Reverse)=Alt+Shift+Tab,none,Walk Through Windows (Reverse)
 
-[org.kde.krunner.desktop]
-_launch=Meta+Space\tMeta+Ctrl+Return,none,KRunner
+[services][org.kde.krunner.desktop]
+_launch=Meta+Space\tMeta+Ctrl+Return
 
-[org.kde.spectacle.desktop]
-RectangularRegionScreenShot=Meta+Print\tMeta+Alt+S,none,Capture Rectangular Region
-ActiveWindowScreenShot=none,Meta+Print,Capture Active Window
-FullScreenScreenShot=Meta+Alt+F,none,Capture Entire Desktop
-
-[org.kde.klipper.desktop]
-clipboard_action=Meta+V,none,Clipboard History
+[services][org.kde.spectacle.desktop]
+RectangularRegionScreenShot=Meta+Print\tMeta+Alt+S
+ActiveWindowScreenShot=none
+FullScreenScreenShot=Meta+Alt+F
 
 [ksmserver]
 Lock Session=Meta+Escape,none,Lock Session
 
 [services][kitty.desktop]
-_launch=Meta+Return,none,Terminal
+_launch=Meta+Return
 
 [services][org.kde.konsole.desktop]
-_launch=Meta+Shift+Return,none,Konsole
+_launch=Meta+Shift+Return
 
 [services][firefox.desktop]
-_launch=Meta+B,none,Browser
+_launch=Meta+B
 
 [services][org.kde.dolphin.desktop]
-_launch=Meta+E,none,File Manager
+_launch=Meta+E
 
-# Conflicting Plasma defaults
+# Clipboard history, and Plasma defaults that clash with the keys above
 [plasmashell]
+show-on-mouse-pos=Meta+V,Meta+V,Show Clipboard Items at Mouse Position
 activate task manager entry 1=none,Meta+1,Activate Task Manager Entry 1
 activate task manager entry 2=none,Meta+2,Activate Task Manager Entry 2
 activate task manager entry 3=none,Meta+3,Activate Task Manager Entry 3

@@ -1,9 +1,6 @@
 [Appearance]
 ColorScheme=BuraqDark
 Font=FiraCode Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-AntiAlias=true
-Opacity=0.85
-Blur=true
 
 [General]
 Command=/usr/bin/zsh
@@ -19,6 +16,8 @@ ScrollFullPage=false
 AutoCopySelectedText=true
 CopyTextAsHTML=false
 
-[Cursor]
-BlinkingCursorEnabled=true
+[Cursor Options]
 CursorShape=1
+
+[Terminal Features]
+BlinkingCursorEnabled=true

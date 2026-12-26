@@ -1,10 +1,3 @@
-# ==============================================================================
-# KWin Window Rules (KDE Plasma)
-#
-# Rules are registered by ID in the [General] section and evaluated in order.
-# The UUIDs are internal IDs used by KWin to identify and order each rule.
-# ==============================================================================
-
 # System Settings: subtle translucent background
 [4dd9326f-a99a-4954-80fd-3f97564a24ac]
 Description=Settings for systemsettings
@@ -13,17 +6,6 @@ opacityactiverule=2
 opacityinactive=73
 opacityinactiverule=2
 wmclass=systemsettings systemsettings
-wmclasscomplete=true
-wmclassmatch=1
-
-# VS Code: semi-transparent workspace
-[f7c2763b-b983-4e4d-a6b9-0c73b658bd2a]
-Description=Settings for code
-opacityactive=91
-opacityactiverule=2
-opacityinactive=83
-opacityinactiverule=2
-wmclass=code Code
 wmclasscomplete=true
 wmclassmatch=1
 
@@ -38,7 +20,5 @@ wmclass=vesktop
 wmclasscomplete=true
 wmclassmatch=1
 
-# Rule Registry: defines rule count and evaluation order
 [General]
-count=3
-rules=4dd9326f-a99a-4954-80fd-3f97564a24ac,f7c2763b-b983-4e4d-a6b9-0c73b658bd2a,fe857b55-ccaa-42bd-a88c-70eed3429c2b
+Order=4dd9326f-a99a-4954-80fd-3f97564a24ac,fe857b55-ccaa-42bd-a88c-70eed3429c2b

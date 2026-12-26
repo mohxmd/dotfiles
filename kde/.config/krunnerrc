@@ -1,7 +1,3 @@
-# ==============================================================================
-# KRunner Configuration (KDE Plasma Application & Command Launcher)
-# ==============================================================================
-
 [General]
 FreeFloating=true
 historyBehavior=ImmediateCompletion

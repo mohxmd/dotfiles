@@ -68,7 +68,7 @@ In tiling environments (Hyprland/Sway), utilities like `matugen` generate dynami
 ## 3. `kwin-border-manager`
 
 > **Category**: KDE System Settings Module (KCM) / Window Decorator Helper<br>
-> **Target Audience**: Tiling window manager users (Polonium / Bismuth / Krohnkite)<br>
+> **Target Audience**: KDE users who hide title bars<br>
 > **Core Tech**: QML + Kirigami (UI), C++ / Qt6 (KConfig Backend)
 
 ### Problem Statement

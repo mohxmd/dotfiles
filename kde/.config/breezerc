@@ -1,8 +1,3 @@
-# ─────────────────────────────────────────────────────────────
-# BREEZE WINDOW DECORATION CONFIGURATION
-# Titlebar-less tiled window borders (Hyprland style)
-# ─────────────────────────────────────────────────────────────
-
 [Common]
 OutlineCloseButton=false
 
