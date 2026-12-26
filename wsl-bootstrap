@@ -67,8 +67,8 @@ echo "[wsl] Installing Vaultlet"
 echo "[wsl] Installing Bun"
 "$ROOT_DIR/run" bun
 
-echo "[wsl] Installing Node through NVM"
-"$ROOT_DIR/run" nvm-node
+echo "[wsl] Installing Node through fnm"
+"$ROOT_DIR/run" node
 
 echo "[wsl] Installing Rust"
 "$ROOT_DIR/run" rust
@@ -96,7 +96,7 @@ Then reopen Arch and verify:
   systemctl is-system-running
 
 Installed developer tools:
-  nvim, bun, node/nvm, rust, java, PostgreSQL client, Deno, Vaultlet
+  nvim, bun, node/fnm, rust, java, PostgreSQL client, Deno, Vaultlet
 
 Optional:
   ./run cloudflared

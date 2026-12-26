@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+# Task: node
+# Purpose: Install fnm and a default Node.js version.
+# Requires: Arch Linux, sudo, pacman.
+# WSL: Supported.
+
+set -euo pipefail
+
+if ! command -v fnm >/dev/null 2>&1; then
+  command -v sudo >/dev/null 2>&1 || { echo "sudo is required." >&2; exit 1; }
+  command -v pacman >/dev/null 2>&1 || { echo "pacman is required." >&2; exit 1; }
+
+  echo "[node] Installing fnm from Arch repositories"
+  sudo pacman -S --needed fnm
+fi
+
+eval "$(fnm env --shell bash)"
+
+node_version="${NODE_VERSION:-lts-latest}"
+
+echo "[node] Installing Node ($node_version)"
+fnm install "$node_version"
+fnm use "$node_version"
+fnm default "$(fnm current)"
+
+echo "[node] Versions"
+fnm --version
+node --version
+npm --version

@@ -141,7 +141,7 @@ Modular tasks in `run.d/` for installing toolchains and services on Arch:
 ./run rust
 ./run bun
 ./run deno
-./run nvm-node
+./run node
 ./run vaultlet
 ./run zsh
 ./run dotfiles auto

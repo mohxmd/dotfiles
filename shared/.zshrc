@@ -141,19 +141,6 @@ add_to_path "$HOME/.bun/bin"
 add_to_path "$HOME/.nub/bin"
 [[ -d "$HOME/Developer/flutter/bin" ]] && add_to_path "$HOME/Developer/flutter/bin"
 
-# NVM
-export NVM_DIR="$HOME/.nvm"
-if [[ -s "$NVM_DIR/nvm.sh" ]]; then
-  # shellcheck disable=SC1090
-  source "$NVM_DIR/nvm.sh"
-elif [[ -s /usr/share/nvm/init-nvm.sh ]]; then
-  # shellcheck disable=SC1091
-  source /usr/share/nvm/init-nvm.sh
-elif [[ -s /usr/share/nvm/nvm.sh ]]; then
-  # shellcheck disable=SC1091
-  source /usr/share/nvm/nvm.sh
-fi
-
 # fnm
 add_to_path "$HOME/.local/share/fnm"
 if command -v fnm >/dev/null 2>&1; then
