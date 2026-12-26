@@ -254,7 +254,9 @@ if should_link shared; then
     link_file_to "$DOTFILES_DIR/shared/.local/bin/image-request" "$HOME_DIR/.local/bin/image-request" ".local/bin/image-request"
     link_file_to "$DOTFILES_DIR/shared/.local/bin/video-to-ascii" "$HOME_DIR/.local/bin/video-to-ascii" ".local/bin/video-to-ascii"
     link_file_to "$DOTFILES_DIR/shared/.local/bin/sync-browser-profiles" "$HOME_DIR/.local/bin/sync-browser-profiles" ".local/bin/sync-browser-profiles"
-    chmod +x "$DOTFILES_DIR"/shared/.local/bin/* 2>/dev/null || true
+    if [[ "$DRY_RUN" != "true" ]]; then
+      chmod +x "$DOTFILES_DIR"/shared/.local/bin/* 2>/dev/null || true
+    fi
     if [[ "$DRY_RUN" != "true" && -x "$DOTFILES_DIR/shared/.local/bin/sync-browser-profiles" ]]; then
       echo "Discovering installed browsers & syncing profiles..."
       "$DOTFILES_DIR/shared/.local/bin/sync-browser-profiles" 2>/dev/null || true
@@ -278,6 +280,7 @@ if should_link shared; then
     link_file_to "$DOTFILES_DIR/shared/.config/cava" "$HOME_DIR/.config/cava" ".config/cava"
     link_file_to "$DOTFILES_DIR/shared/.config/obs-studio" "$HOME_DIR/.config/obs-studio" ".config/obs-studio"
     link_file_to "$DOTFILES_DIR/shared/.config/vesktop" "$HOME_DIR/.config/vesktop" ".config/vesktop"
+    link_file_to "$DOTFILES_DIR/shared/.config/MangoHud" "$HOME_DIR/.config/MangoHud" ".config/MangoHud"
   fi
 
   # Obsidian: link vault configuration to ~/Notes or ~/vault if present
@@ -365,9 +368,11 @@ if should_link hypr; then
   fi
 
   # Set executable permissions on scripts
-  chmod +x "$DOTFILES_DIR"/hypr/.config/hypr/scripts/*.sh 2>/dev/null || true
-  chmod +x "$DOTFILES_DIR"/hypr/.config/matugen/scripts/*.sh 2>/dev/null || true
-  chmod +x "$DOTFILES_DIR"/hypr/.config/waybar/*.sh 2>/dev/null || true
+  if [[ "$DRY_RUN" != "true" ]]; then
+    chmod +x "$DOTFILES_DIR"/hypr/.config/hypr/scripts/*.sh 2>/dev/null || true
+    chmod +x "$DOTFILES_DIR"/hypr/.config/matugen/scripts/*.sh 2>/dev/null || true
+    chmod +x "$DOTFILES_DIR"/hypr/.config/waybar/*.sh 2>/dev/null || true
+  fi
 fi
 
 # ─────────────────────────────────────────────────────────────
@@ -377,6 +382,8 @@ if should_link kde; then
   echo "Linking package: kde"
   link_file_to "$DOTFILES_DIR/kde/.config/kwinrc" "$HOME_DIR/.config/kwinrc" ".config/kwinrc"
   link_file_to "$DOTFILES_DIR/kde/.config/kwinrulesrc" "$HOME_DIR/.config/kwinrulesrc" ".config/kwinrulesrc"
+  link_file_to "$DOTFILES_DIR/kde/.config/kglobalshortcutsrc" "$HOME_DIR/.config/kglobalshortcutsrc" ".config/kglobalshortcutsrc"
+  link_file_to "$DOTFILES_DIR/kde/.config/baloofilerc" "$HOME_DIR/.config/baloofilerc" ".config/baloofilerc"
   link_file_to "$DOTFILES_DIR/kde/.config/krunnerrc" "$HOME_DIR/.config/krunnerrc" ".config/krunnerrc"
   link_file_to "$DOTFILES_DIR/kde/.config/dolphinrc" "$HOME_DIR/.config/dolphinrc" ".config/dolphinrc"
   link_file_to "$DOTFILES_DIR/kde/.config/kdeglobals" "$HOME_DIR/.config/kdeglobals" ".config/kdeglobals"
@@ -396,14 +403,23 @@ if should_link kde; then
                "$HOME_DIR/.local/share/org.kde.syntax-highlighting" \
                ".local/share/org.kde.syntax-highlighting"
 
+  for theme in "$DOTFILES_DIR"/kde/.local/share/aurorae/themes/*/ "$DOTFILES_DIR"/kde/.local/share/icons/*/; do
+    [[ -d "$theme" ]] || continue
+    theme="${theme%/}"
+    theme_rel="${theme#"$DOTFILES_DIR/kde/"}"
+    link_file_to "$theme" "$HOME_DIR/$theme_rel" "$theme_rel"
+  done
+
   # Firefox: link user.js for KDE Global Menu support
-  if [[ -d "$HOME_DIR/.mozilla/firefox" && -f "$DOTFILES_DIR/kde/.config/firefox/user.js" ]]; then
-    for profile in "$HOME_DIR/.mozilla/firefox/"*.default-release "$HOME_DIR/.mozilla/firefox/"*.Profile*; do
+  # Newer releases use ~/.config/mozilla
+  for firefox_dir in "$HOME_DIR/.mozilla/firefox" "$HOME_DIR/.config/mozilla/firefox"; do
+    [[ -d "$firefox_dir" ]] || continue
+    for profile in "$firefox_dir"/*.default-release* "$firefox_dir"/*.Profile*; do
       if [[ -d "$profile" ]]; then
         link_file_to "$DOTFILES_DIR/kde/.config/firefox/user.js" "$profile/user.js"
       fi
     done
-  fi
+  done
 fi
 
 # ─────────────────────────────────────────────────────────────
@@ -411,31 +427,32 @@ fi
 # ─────────────────────────────────────────────────────────────
 if should_link code; then
   echo "Linking package: code"
-  link_file_to "$DOTFILES_DIR/code/.config/Code/User/settings.json" \
-               "$HOME_DIR/.config/Code/User/settings.json" \
-               ".config/Code/User/settings.json"
-  link_file_to "$DOTFILES_DIR/code/.config/Code/User/keybindings.json" \
-               "$HOME_DIR/.config/Code/User/keybindings.json" \
-               ".config/Code/User/keybindings.json"
-  link_file_to "$DOTFILES_DIR/code/.config/Code/User/snippets/typescript.json" \
-               "$HOME_DIR/.config/Code/User/snippets/typescript.json" \
-               ".config/Code/User/snippets/typescript.json"
-  link_file_to "$DOTFILES_DIR/code/.config/code-flags.conf" "$HOME_DIR/.config/code-flags.conf" ".config/code-flags.conf"
-  link_file_to "$DOTFILES_DIR/code/.config/antigravity-ide-flags.conf" \
-               "$HOME_DIR/.config/antigravity-ide-flags.conf" \
-               ".config/antigravity-ide-flags.conf"
-  link_file_to "$DOTFILES_DIR/code/.local/share/applications/code.desktop" \
-               "$HOME_DIR/.local/share/applications/code.desktop" \
-               ".local/share/applications/code.desktop"
-  link_file_to "$DOTFILES_DIR/code/.local/share/applications/antigravity-ide.desktop" \
-               "$HOME_DIR/.local/share/applications/antigravity-ide.desktop" \
-               ".local/share/applications/antigravity-ide.desktop"
-  link_file_to "$DOTFILES_DIR/code/.config/VSCodium/User/settings.json" \
-               "$HOME_DIR/.config/VSCodium/User/settings.json" \
-               ".config/VSCodium/User/settings.json"
-  link_file_to "$DOTFILES_DIR/code/.config/VSCodium/User/keybindings.json" \
-               "$HOME_DIR/.config/VSCodium/User/keybindings.json" \
-               ".config/VSCodium/User/keybindings.json"
+  if [[ "$PROFILE" == "mac" ]]; then
+    editor_rel="Library/Application Support"
+  else
+    editor_rel=".config"
+  fi
+
+  for editor_file in \
+    Code/User/settings.json \
+    Code/User/keybindings.json \
+    Code/User/snippets/typescript.json \
+    VSCodium/User/settings.json \
+    VSCodium/User/keybindings.json; do
+    link_file_to "$DOTFILES_DIR/code/.config/$editor_file" \
+                 "$HOME_DIR/$editor_rel/$editor_file" \
+                 "$editor_rel/$editor_file"
+  done
+
+  if [[ "$PROFILE" != "mac" ]]; then
+    for linux_file in \
+      .config/code-flags.conf \
+      .config/antigravity-ide-flags.conf \
+      .local/share/applications/code.desktop \
+      .local/share/applications/antigravity-ide.desktop; do
+      link_file_to "$DOTFILES_DIR/code/$linux_file" "$HOME_DIR/$linux_file" "$linux_file"
+    done
+  fi
 fi
 
 # ─────────────────────────────────────────────────────────────
@@ -476,7 +493,7 @@ check_broken_symlinks() {
         done
       fi
     else
-      echo "Run with an interactive terminal or use hypr/remove-obsolete.sh to clean them."
+      echo "Run setup.sh again in an interactive terminal to remove them."
     fi
   fi
 }
