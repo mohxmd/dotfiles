@@ -63,6 +63,18 @@ same_target() {
   [[ "$(readlink -f "$dst" 2>/dev/null || true)" == "$(readlink -f "$src" 2>/dev/null || true)" ]]
 }
 
+back_up() {
+  local dst="$1"
+  local backup="$dst.pre-dotfiles-$(date +%Y%m%d%H%M%S)"
+  local suffix=0
+  while [[ -e "$backup" || -L "$backup" ]]; do
+    suffix=$((suffix + 1))
+    backup="$dst.pre-dotfiles-$(date +%Y%m%d%H%M%S)-$suffix"
+  done
+  mv "$dst" "$backup"
+  echo "backed up: $dst -> $backup"
+}
+
 link_file_to() {
   local src="$1"
   local dst="$2"
@@ -98,18 +110,47 @@ link_file_to() {
     fi
     rm "$dst"
   elif [[ -e "$dst" ]]; then
-    local backup="$dst.pre-dotfiles-$(date +%Y%m%d%H%M%S)"
-    local suffix=0
-    while [[ -e "$backup" || -L "$backup" ]]; do
-      suffix=$((suffix + 1))
-      backup="$dst.pre-dotfiles-$(date +%Y%m%d%H%M%S)-$suffix"
-    done
-    mv "$dst" "$backup"
-    echo "backed up: $dst -> $backup"
+    back_up "$dst"
   fi
 
   ln -s "$src" "$dst"
   echo "linked: $dst -> $src"
+}
+
+# For files that apps rewrite: copy once, then leave them to the app.
+# Delete the copy and re-run setup to start again from the repo version.
+copy_file_to() {
+  local src="$1"
+  local dst="$2"
+  local label="${3:-$dst}"
+  local stamp="$HOME_DIR/.local/state/dotfiles/copied/$label"
+
+  if [[ ! -e "$src" ]]; then
+    echo "skip (missing source): $label"
+    return
+  fi
+
+  if [[ -e "$dst" && ! -L "$dst" && -e "$stamp" ]]; then
+    echo "already copied: $dst"
+    return
+  fi
+
+  if [[ "$DRY_RUN" == true ]]; then
+    echo "cp -R $src $dst"
+    return
+  fi
+
+  mkdir -p "$(dirname "$dst")" "$(dirname "$stamp")"
+
+  if [[ -L "$dst" ]]; then
+    rm "$dst"
+  elif [[ -e "$dst" ]]; then
+    back_up "$dst"
+  fi
+
+  cp -R "$src" "$dst"
+  touch "$stamp"
+  echo "copied: $src -> $dst"
 }
 
 while [[ $# -gt 0 ]]; do
@@ -268,7 +309,7 @@ if should_link shared; then
     link_file_to "$DOTFILES_DIR/shared/.config/paru" "$HOME_DIR/.config/paru" ".config/paru"
   fi
   link_file_to "$DOTFILES_DIR/shared/.config/htop" "$HOME_DIR/.config/htop" ".config/htop"
-  link_file_to "$DOTFILES_DIR/shared/.config/btop" "$HOME_DIR/.config/btop" ".config/btop"
+  copy_file_to "$DOTFILES_DIR/shared/.config/btop" "$HOME_DIR/.config/btop" ".config/btop"
   link_file_to "$DOTFILES_DIR/shared/.config/fastfetch" "$HOME_DIR/.config/fastfetch" ".config/fastfetch"
   link_file_to "$DOTFILES_DIR/shared/.config/fontconfig" "$HOME_DIR/.config/fontconfig" ".config/fontconfig"
   link_file_to "$DOTFILES_DIR/shared/.config/lazygit" "$HOME_DIR/.config/lazygit" ".config/lazygit"
@@ -380,19 +421,19 @@ fi
 # ─────────────────────────────────────────────────────────────
 if should_link kde; then
   echo "Linking package: kde"
-  link_file_to "$DOTFILES_DIR/kde/.config/kwinrc" "$HOME_DIR/.config/kwinrc" ".config/kwinrc"
-  link_file_to "$DOTFILES_DIR/kde/.config/kwinrulesrc" "$HOME_DIR/.config/kwinrulesrc" ".config/kwinrulesrc"
-  link_file_to "$DOTFILES_DIR/kde/.config/kglobalshortcutsrc" "$HOME_DIR/.config/kglobalshortcutsrc" ".config/kglobalshortcutsrc"
+  copy_file_to "$DOTFILES_DIR/kde/.config/kwinrc" "$HOME_DIR/.config/kwinrc" ".config/kwinrc"
+  copy_file_to "$DOTFILES_DIR/kde/.config/kwinrulesrc" "$HOME_DIR/.config/kwinrulesrc" ".config/kwinrulesrc"
+  copy_file_to "$DOTFILES_DIR/kde/.config/kglobalshortcutsrc" "$HOME_DIR/.config/kglobalshortcutsrc" ".config/kglobalshortcutsrc"
   link_file_to "$DOTFILES_DIR/kde/.config/baloofilerc" "$HOME_DIR/.config/baloofilerc" ".config/baloofilerc"
   link_file_to "$DOTFILES_DIR/kde/.config/krunnerrc" "$HOME_DIR/.config/krunnerrc" ".config/krunnerrc"
   link_file_to "$DOTFILES_DIR/kde/.config/dolphinrc" "$HOME_DIR/.config/dolphinrc" ".config/dolphinrc"
-  link_file_to "$DOTFILES_DIR/kde/.config/kdeglobals" "$HOME_DIR/.config/kdeglobals" ".config/kdeglobals"
+  copy_file_to "$DOTFILES_DIR/kde/.config/kdeglobals" "$HOME_DIR/.config/kdeglobals" ".config/kdeglobals"
   link_file_to "$DOTFILES_DIR/kde/.config/breezerc" "$HOME_DIR/.config/breezerc" ".config/breezerc"
   link_file_to "$DOTFILES_DIR/kde/.config/baloofileinformationrc" \
                "$HOME_DIR/.config/baloofileinformationrc" \
                ".config/baloofileinformationrc"
 
-  link_file_to "$DOTFILES_DIR/kde/.config/plasma-org.kde.plasma.desktop-appletsrc" \
+  copy_file_to "$DOTFILES_DIR/kde/.config/plasma-org.kde.plasma.desktop-appletsrc" \
                "$HOME_DIR/.config/plasma-org.kde.plasma.desktop-appletsrc" \
                ".config/plasma-org.kde.plasma.desktop-appletsrc"
   link_file_to "$DOTFILES_DIR/kde/.local/bin/fix-hdmi-audio" "$HOME_DIR/.local/bin/fix-hdmi-audio" ".local/bin/fix-hdmi-audio"

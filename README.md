@@ -58,6 +58,8 @@ cd ~/dotfiles
 - `server`: links `shared` without desktop tools
 - `auto`: detects environment automatically (Hyprland vs KDE vs WSL vs Mac vs Server)
 
+Most files are symlinked. KDE's `kwinrc`, `kwinrulesrc`, `kglobalshortcutsrc`, `kdeglobals` and panel layout, plus `btop`, are copied once because the apps rewrite them. To start again from the repo version, delete the copy and re-run `setup.sh`.
+
 `shared` package includes:
 - `.zshrc` & `.config/zsh`
 - `.config/nvim` (Neovim LSP, Completion, Treesitter, Telescope)
