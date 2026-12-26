@@ -403,6 +403,13 @@ if should_link kde; then
                "$HOME_DIR/.local/share/org.kde.syntax-highlighting" \
                ".local/share/org.kde.syntax-highlighting"
 
+  for theme in "$DOTFILES_DIR"/kde/.local/share/aurorae/themes/*/ "$DOTFILES_DIR"/kde/.local/share/icons/*/; do
+    [[ -d "$theme" ]] || continue
+    theme="${theme%/}"
+    theme_rel="${theme#"$DOTFILES_DIR/kde/"}"
+    link_file_to "$theme" "$HOME_DIR/$theme_rel" "$theme_rel"
+  done
+
   # Firefox: link user.js for KDE Global Menu support
   # Newer releases use ~/.config/mozilla
   for firefox_dir in "$HOME_DIR/.mozilla/firefox" "$HOME_DIR/.config/mozilla/firefox"; do
