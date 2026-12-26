@@ -325,11 +325,11 @@ if should_link hypr; then
 
   # Link per-machine host configuration with default fallback
   host_name="$(uname -n 2>/dev/null || hostname 2>/dev/null || echo "default")"
-  host_file="$DOTFILES_DIR/hypr/.config/hypr/hosts/${host_name}.conf"
+  host_file="$DOTFILES_DIR/hypr/.config/hypr/hosts/${host_name}.lua"
   if [[ ! -f "$host_file" ]]; then
-    host_file="$DOTFILES_DIR/hypr/.config/hypr/hosts/default.conf"
+    host_file="$DOTFILES_DIR/hypr/.config/hypr/hosts/default.lua"
   fi
-  link_file_to "$host_file" "$HOME_DIR/.config/hypr/host.conf" ".config/hypr/host.conf"
+  link_file_to "$host_file" "$HOME_DIR/.config/hypr/host.lua" ".config/hypr/host.lua"
 
   # Initialize wallpaper cache & generate matugen colors once on fresh install
   wp_default="$DOTFILES_DIR/assets/wallpapers/autumn_camping_lakeside_car.png"
@@ -355,10 +355,10 @@ if should_link hypr; then
     fi
 
     # Generate initial matugen colors once if missing
-    if [[ ! -f "$HOME_DIR/.config/hypr/colors.conf" || ! -f "$HOME_DIR/.config/waybar/colors.css" ]]; then
+    if [[ ! -f "$HOME_DIR/.config/hypr/colors.lua" || ! -f "$HOME_DIR/.config/waybar/colors.css" ]]; then
       echo "Generating initial color theme from default wallpaper via matugen..."
       if [[ -f "$wp_default" ]]; then
-        matugen image "$wp_default" --config "$DOTFILES_DIR/hypr/.config/matugen/config.toml" || {
+        matugen image "$wp_default" --source-color-index 0 -m dark --config "$DOTFILES_DIR/hypr/.config/matugen/config.toml" || {
           echo "WARNING: Initial matugen color generation encountered an issue." >&2
         }
       else

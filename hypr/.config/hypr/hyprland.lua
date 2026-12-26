@@ -1,0 +1,8 @@
+require("conf.env")
+require("conf.input")
+require("conf.autostart")
+require("conf.windowrules")
+require("conf.animations")
+require("conf.decorations")
+require("conf.keybindings")
+require("host")

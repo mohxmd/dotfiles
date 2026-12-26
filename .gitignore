@@ -36,7 +36,8 @@ temp
 
 # Dynamic matugen-generated color outputs & machine symlinks
 hypr/.config/hypr/colors.conf
-hypr/.config/hypr/host.conf
+hypr/.config/hypr/colors.lua
+hypr/.config/hypr/host.lua
 hypr/.config/kitty/colors-matugen.conf
 hypr/.config/gtk-3.0/colors.css
 hypr/.config/gtk-4.0/colors.css

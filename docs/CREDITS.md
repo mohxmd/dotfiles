@@ -4,4 +4,4 @@ This repository's Hyprland desktop environment configuration (`./hypr`) incorpor
 
 - **[ML4W Hyprland Settings](https://github.com/mylinuxforwork/dotfiles)** by Stephan Raabe  
   Licensed under the **GNU General Public License v3.0 (GPL-3.0)**.  
-  *Modifications:* Removed proprietary branding and external GUI app dependencies, decoupled package management, refactored `hyprland.conf` into modular include files, converted theme generation to standalone Matugen, and migrated syntax to modern Hyprland v0.53+.
+  *Modifications:* Removed proprietary branding and external GUI app dependencies, decoupled package management, ported the config to modular Lua files, converted theme generation to standalone Matugen, and migrated syntax to Hyprland 0.55+.

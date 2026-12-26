@@ -29,7 +29,7 @@ case "${1:-}" in
     exit)
         terminate_clients
         sleep 0.5
-        hyprctl dispatch exit
+        hyprctl dispatch 'hl.dsp.exit()'
         ;;
     lock)
         pidof hyprlock || hyprlock
