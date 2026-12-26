@@ -311,6 +311,9 @@ if should_link shared; then
   link_file_to "$DOTFILES_DIR/shared/.config/htop" "$HOME_DIR/.config/htop" ".config/htop"
   copy_file_to "$DOTFILES_DIR/shared/.config/btop" "$HOME_DIR/.config/btop" ".config/btop"
   link_file_to "$DOTFILES_DIR/shared/.config/fastfetch" "$HOME_DIR/.config/fastfetch" ".config/fastfetch"
+  link_file_to "$DOTFILES_DIR/shared/.config/fish/functions/fastfetch.fish" \
+               "$HOME_DIR/.config/fish/functions/fastfetch.fish" \
+               ".config/fish/functions/fastfetch.fish"
   link_file_to "$DOTFILES_DIR/shared/.config/fontconfig" "$HOME_DIR/.config/fontconfig" ".config/fontconfig"
   link_file_to "$DOTFILES_DIR/shared/.config/lazygit" "$HOME_DIR/.config/lazygit" ".config/lazygit"
   link_file_to "$DOTFILES_DIR/shared/.config/tmux" "$HOME_DIR/.config/tmux" ".config/tmux"

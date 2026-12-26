@@ -21,6 +21,14 @@ vaultget() {
   vaultlet get "$1" --raw
 }
 
+fastfetch() {
+  if [[ "$TERM" == xterm-kitty ]]; then
+    command fastfetch --logo-type kitty-direct "$@"
+  else
+    command fastfetch "$@"
+  fi
+}
+
 ghv() {
   command -v vaultlet >/dev/null 2>&1 || {
     echo "vaultlet is not installed. Run: ./run vaultlet" >&2
