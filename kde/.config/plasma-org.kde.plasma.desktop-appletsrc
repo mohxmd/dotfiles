@@ -38,7 +38,7 @@ DialogWidth=720
 
 [Containments][325][Applets][330][Configuration][General]
 iconSpacing=0
-launchers=applications:helium.desktop,applications:code.desktop,preferred://filemanager,applications:org.kde.konsole.desktop,applications:google-chrome.desktop,applications:firefox.desktop,applications:zen.desktop,applications:kate-scale.desktop,file:///usr/share/applications/discord.desktop,applications:org.kde.plasma-systemmonitor.desktop,applications:systemsettings.desktop,applications:org.qbittorrent.qBittorrent.desktop,applications:antigravity-ide.desktop
+launchers=applications:helium.desktop,applications:com.microsoft.VSCode.desktop,preferred://filemanager,applications:org.kde.konsole.desktop,applications:google-chrome.desktop,applications:firefox.desktop,applications:zen.desktop,applications:kate-scale.desktop,file:///usr/share/applications/discord.desktop,applications:org.kde.plasma-systemmonitor.desktop,applications:systemsettings.desktop,applications:org.qbittorrent.qBittorrent.desktop,applications:antigravity-ide.desktop
 
 [Containments][325][Applets][332]
 activityId=

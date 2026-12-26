@@ -492,6 +492,7 @@ if should_link code; then
     for editor in code antigravity-ide; do
       command -v "$editor" >/dev/null 2>&1 || continue
       for editor_file in ".config/$editor-flags.conf" ".local/share/applications/$editor.desktop"; do
+        [[ -e "$DOTFILES_DIR/code/$editor_file" ]] || continue
         link_file_to "$DOTFILES_DIR/code/$editor_file" "$HOME_DIR/$editor_file" "$editor_file"
       done
     done
@@ -502,7 +503,7 @@ fi
 # 5. BROKEN SYMLINK AUDIT
 # ─────────────────────────────────────────────────────────────
 check_broken_symlinks() {
-  local dirs=("$HOME_DIR/.config" "$HOME_DIR/.local/bin")
+  local dirs=("$HOME_DIR/.config" "$HOME_DIR/.local/bin" "$HOME_DIR/.local/share/applications")
   local broken=()
   for d in "${dirs[@]}"; do
     [[ -d "$d" ]] || continue
