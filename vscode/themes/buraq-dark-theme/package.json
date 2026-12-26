@@ -2,10 +2,10 @@
   "name": "buraq-dark-theme",
   "displayName": "Buraq Dark",
   "description": "A premium dark theme with emerald green accents inspired by KDE BuraqDark and One Dark Monokai syntax",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "publisher": "mohxmd",
   "license": "SEE LICENSE IN LICENSE",
-  "icon": "icon-v2.png",
+  "icon": "icon.png",
   "engines": {
     "vscode": "^1.60.0"
   },
@@ -14,7 +14,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/mohxmd/dotfiles.git"
+    "url": "https://github.com/mohxmd/dotfiles.git",
+    "directory": "vscode/themes/buraq-dark-theme"
   },
   "contributes": {
     "themes": [
