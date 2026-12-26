@@ -41,16 +41,13 @@ sudo pacman -S --needed --noconfirm \
   pacman-contrib
 
 # Install AUR companion packages if paru/yay is available
-# Note: BlurPlus effect is installed via KDE Store (System Settings -> Desktop Effects -> Get New Plugins)
 if command -v paru >/dev/null 2>&1; then
   echo "[kde] Installing AUR companion tools via paru..."
   paru -S --needed --noconfirm \
-    kwin-polonium-git \
     plasma6-applets-catwalk 2>/dev/null || true
 elif command -v yay >/dev/null 2>&1; then
   echo "[kde] Installing AUR companion tools via yay..."
   yay -S --needed --noconfirm \
-    kwin-polonium-git \
     plasma6-applets-catwalk 2>/dev/null || true
 fi
 

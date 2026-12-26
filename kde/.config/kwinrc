@@ -10,11 +10,10 @@ Rows=1
 [Effect-shakecursor]
 Magnification=2
 
-# KWin Script plugins (Polonium auto-tiling enabled)
+# KWin plugins
 [Plugins]
 blurEnabled=false
 contrastEnabled=false
-poloniumEnabled=true
 shakecursorEnabled=false
 
 # Tiling layout configuration
