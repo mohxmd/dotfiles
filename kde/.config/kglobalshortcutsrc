@@ -24,6 +24,9 @@ Window Quick Tile Top=Meta+Shift+Up,none,Quick Tile Window to the Top
 Window Quick Tile Bottom=Meta+Shift+Down,none,Quick Tile Window to the Bottom
 Edit Tiles=Meta+T,none,Toggle Tiling Editor
 
+Window to Previous Screen=none,Meta+Shift+Left,Move Window to Previous Screen
+Window to Next Screen=none,Meta+Shift+Right,Move Window to Next Screen
+
 # --- Workspaces & Desktop Navigation ---
 Switch to Desktop 1=Meta+1,none,Switch to Desktop 1
 Switch to Desktop 2=Meta+2,none,Switch to Desktop 2
@@ -47,6 +50,7 @@ _launch=Meta+Space\tMeta+Ctrl+Return,none,KRunner
 
 [org.kde.spectacle.desktop]
 RectangularRegionScreenShot=Meta+Print\tMeta+Alt+S,none,Capture Rectangular Region
+ActiveWindowScreenShot=none,Meta+Print,Capture Active Window
 FullScreenScreenShot=Meta+Alt+F,none,Capture Entire Desktop
 
 [org.kde.klipper.desktop]
@@ -67,3 +71,20 @@ _launch=Meta+B,none,Browser
 [services][org.kde.dolphin.desktop]
 _launch=Meta+E,none,File Manager
 
+# Conflicting Plasma defaults
+[plasmashell]
+activate task manager entry 1=none,Meta+1,Activate Task Manager Entry 1
+activate task manager entry 2=none,Meta+2,Activate Task Manager Entry 2
+activate task manager entry 3=none,Meta+3,Activate Task Manager Entry 3
+activate task manager entry 4=none,Meta+4,Activate Task Manager Entry 4
+activate task manager entry 5=none,Meta+5,Activate Task Manager Entry 5
+manage activities=none,Meta+Q,Show Activity Switcher
+
+[org_kde_powerdevil]
+powerProfile=Battery,Battery\tMeta+B,Switch Power Profile
+
+[services][org.kde.plasma-systemmonitor.desktop]
+_launch=none
+
+[services][org.kde.screenreader.desktop]
+toggleScreenReader=none

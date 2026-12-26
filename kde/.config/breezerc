@@ -7,10 +7,10 @@
 OutlineCloseButton=false
 
 [Windeco]
-BorderSize=Normal
+BorderSize=BorderNormal
 
 [Windeco Exception 0]
-BorderSize=Normal
+BorderSize=BorderNormal
 Enabled=true
 ExceptionPattern=.*
 ExceptionType=0
