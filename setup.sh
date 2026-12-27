@@ -447,6 +447,13 @@ if should_link kde; then
   if [[ "$DRY_RUN" != "true" ]] && command -v kwriteconfig6 >/dev/null 2>&1; then
     kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile Buraq.profile
   fi
+  # The packaged VS Code launcher does not list itself for folders
+  if [[ "$DRY_RUN" != "true" ]] && command -v code >/dev/null 2>&1 && command -v kwriteconfig6 >/dev/null 2>&1; then
+    folder_apps="$(kreadconfig6 --file mimeapps.list --group "Added Associations" --key inode/directory --default "org.kde.dolphin.desktop;")"
+    if [[ "$folder_apps" != *com.microsoft.VSCode.desktop* ]]; then
+      kwriteconfig6 --file mimeapps.list --group "Added Associations" --key inode/directory "${folder_apps%;};com.microsoft.VSCode.desktop;"
+    fi
+  fi
   link_file_to "$DOTFILES_DIR/kde/.local/share/org.kde.syntax-highlighting" \
                "$HOME_DIR/.local/share/org.kde.syntax-highlighting" \
                ".local/share/org.kde.syntax-highlighting"
