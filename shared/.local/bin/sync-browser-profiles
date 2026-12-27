@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ─────────────────────────────────────────────────────────────
 # SYNC BROWSER PROFILES
 # Discovers installed browsers and their profiles dynamically,
 # creating XDG desktop launchers only for what exists locally.
-# ─────────────────────────────────────────────────────────────
 
 APPS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 mkdir -p "$APPS_DIR"
@@ -16,9 +14,7 @@ sanitize_name() {
 
 created_launchers=()
 
-# ─────────────────────────────────────────────────────────────
 # Gecko / Firefox Family Parser
-# ─────────────────────────────────────────────────────────────
 sync_gecko_browser() {
   local id="$1"
   local bin_name="$2"
@@ -60,9 +56,7 @@ EOF
   done < <(grep -E '^Name=' "$ini_file" | cut -d '=' -f 2- | tr -d '\r')
 }
 
-# ─────────────────────────────────────────────────────────────
 # Chromium Family Parser
-# ─────────────────────────────────────────────────────────────
 sync_chromium_browser() {
   local id="$1"
   local bin_name="$2"
@@ -109,9 +103,7 @@ EOF
   done < <(jq -r '.profile.info_cache | to_entries[] | "\(.key)\t\(.value.name)"' "$state_file" 2>/dev/null || true)
 }
 
-# ─────────────────────────────────────────────────────────────
 # Probe Known Browsers
-# ─────────────────────────────────────────────────────────────
 
 # Gecko family
 sync_gecko_browser "firefox" "firefox" "Firefox" "$HOME/.mozilla/firefox/profiles.ini" "firefox"
@@ -127,9 +119,7 @@ sync_chromium_browser "chrome" "google-chrome" "Google Chrome" "$HOME/.config/go
 sync_chromium_browser "brave" "brave" "Brave" "$HOME/.config/BraveSoftware/Brave-Browser/Local State" "brave-browser"
 sync_chromium_browser "brave" "brave-browser" "Brave" "$HOME/.config/BraveSoftware/Brave-Browser/Local State" "brave-browser"
 
-# ─────────────────────────────────────────────────────────────
 # Cleanup Stale / Uninstalled Launchers
-# ─────────────────────────────────────────────────────────────
 for existing in "$APPS_DIR"/profile-*.desktop; do
   [[ -f "$existing" ]] || continue
   base_name="$(basename "$existing")"

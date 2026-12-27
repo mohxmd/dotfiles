@@ -58,7 +58,7 @@ cd ~/dotfiles
 - `server`: links `shared` without desktop tools
 - `auto`: detects environment automatically (Hyprland vs KDE vs WSL vs Mac vs Server)
 
-Most files are symlinked. KDE's `kwinrc`, `kwinrulesrc`, `kglobalshortcutsrc`, `kdeglobals` and panel layout, plus `btop`, are copied once because the apps rewrite them. To start again from the repo version, delete the copy and re-run `setup.sh`.
+Most files are symlinked. KDE's own config files (KWin, shortcuts, colors, panels, Dolphin, KRunner), plus `btop`, are copied once because the apps rewrite them. To start again from the repo version, delete the copy and re-run `setup.sh`.
 
 `shared` package includes:
 - `.zshrc` & `.config/zsh`
@@ -86,6 +86,13 @@ Most files are symlinked. KDE's `kwinrc`, `kwinrulesrc`, `kglobalshortcutsrc`, `
 - `.config/rofi/` (Application launcher & power menu)
 - `.config/gtk-3.0/` & `.config/gtk-4.0/` (Consistent dark theme, cursor, and Kora icons)
 - `.config/kolourpaintrc` & `.config/user-dirs.locale`
+
+Git identity stays out of the repo. Set it once per machine:
+
+```bash
+git config --file ~/.gitconfig.local user.name "Your Name"
+git config --file ~/.gitconfig.local user.email "you@example.com"
+```
 
 ## Setup Flags
 
@@ -172,7 +179,7 @@ The `wsl/` folder contains reference templates for `/etc/wsl.conf` and host `%Us
 ```bash
 ./vps-bootstrap
 ```
-Provisions headless servers (Netcup / Hetzner): Docker, Docker Compose, Caddy, Nftables, Neovim, Zsh, and Starship, and applies the `server` profile without desktop packages or AUR helpers.
+Provisions headless servers (Netcup / Hetzner): Docker, Docker Compose, Caddy, Nftables, Neovim, Zsh, and Starship, and applies the `server` profile without desktop packages or AUR helpers. See [`docs/vps.md`](docs/vps.md).
 
 ### Cloudflare Tunnels
 
@@ -203,3 +210,7 @@ JAVA_DEFAULT_ENV=java-24-openjdk ./run java
 - ICC profiles in `assets/icc/` are sourced from:
   https://github.com/ien646/gamma-icc
 - See `assets/icc/LICENSE` and `assets/icc/README.md` for attribution and licensing.
+
+## License
+
+MIT, except `hypr/`, which includes work based on [ML4W Hyprland Settings](https://github.com/mylinuxforwork/dotfiles) and is GPL-3.0. See [`hypr/LICENSE`](hypr/LICENSE) and [`docs/CREDITS.md`](docs/CREDITS.md).

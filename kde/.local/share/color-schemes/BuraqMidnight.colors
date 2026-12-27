@@ -24,13 +24,13 @@ BackgroundNormal=26,26,26
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=245,245,245
-ForegroundInactive=120,120,120
+ForegroundInactive=130,130,130
 ForegroundLink=66,133,244
-ForegroundNegative=237,37,78
+ForegroundNegative=239,58,95
 ForegroundNeutral=255,106,0
 ForegroundNormal=245,245,245
 ForegroundPositive=113,247,159
-ForegroundVisited=124,83,207
+ForegroundVisited=145,111,215
 
 [Colors:Complementary]
 BackgroundAlternate=18,18,18
@@ -38,13 +38,13 @@ BackgroundNormal=14,14,14
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=245,245,245
-ForegroundInactive=120,120,120
+ForegroundInactive=130,130,130
 ForegroundLink=66,133,244
-ForegroundNegative=237,37,78
+ForegroundNegative=239,58,95
 ForegroundNeutral=255,106,0
 ForegroundNormal=245,245,245
 ForegroundPositive=113,247,159
-ForegroundVisited=124,83,207
+ForegroundVisited=145,111,215
 
 [Colors:Header]
 BackgroundAlternate=18,18,18
@@ -52,27 +52,41 @@ BackgroundNormal=16,16,16
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=245,245,245
-ForegroundInactive=120,120,120
+ForegroundInactive=130,130,130
 ForegroundLink=66,133,244
-ForegroundNegative=237,37,78
+ForegroundNegative=239,58,95
 ForegroundNeutral=255,106,0
 ForegroundNormal=245,245,245
 ForegroundPositive=113,247,159
-ForegroundVisited=124,83,207
+ForegroundVisited=145,111,215
+
+[Colors:Header][Inactive]
+BackgroundAlternate=18,18,18
+BackgroundNormal=16,16,16
+DecorationFocus=61,174,233
+DecorationHover=61,174,233
+ForegroundActive=245,245,245
+ForegroundInactive=130,130,130
+ForegroundLink=66,133,244
+ForegroundNegative=239,58,95
+ForegroundNeutral=255,106,0
+ForegroundNormal=245,245,245
+ForegroundPositive=113,247,159
+ForegroundVisited=145,111,215
 
 [Colors:Selection]
-BackgroundAlternate=29,153,243
-BackgroundNormal=61,174,233
+BackgroundAlternate=20,123,177
+BackgroundNormal=20,123,177
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=252,252,252
 ForegroundInactive=211,218,227
-ForegroundLink=253,188,75
-ForegroundNegative=237,37,78
-ForegroundNeutral=255,106,0
+ForegroundLink=253,199,105
+ForegroundNegative=250,195,206
+ForegroundNeutral=255,195,153
 ForegroundNormal=255,255,255
 ForegroundPositive=113,247,159
-ForegroundVisited=189,195,199
+ForegroundVisited=203,208,211
 
 [Colors:Tooltip]
 BackgroundAlternate=18,18,18
@@ -80,13 +94,13 @@ BackgroundNormal=14,14,14
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=245,245,245
-ForegroundInactive=120,120,120
+ForegroundInactive=130,130,130
 ForegroundLink=66,133,244
-ForegroundNegative=237,37,78
+ForegroundNegative=239,58,95
 ForegroundNeutral=255,106,0
 ForegroundNormal=245,245,245
 ForegroundPositive=113,247,159
-ForegroundVisited=124,83,207
+ForegroundVisited=145,111,215
 
 [Colors:View]
 BackgroundAlternate=18,18,18
@@ -94,13 +108,13 @@ BackgroundNormal=14,14,14
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=245,245,245
-ForegroundInactive=120,120,120
+ForegroundInactive=130,130,130
 ForegroundLink=66,133,244
-ForegroundNegative=237,37,78
+ForegroundNegative=239,58,95
 ForegroundNeutral=255,106,0
 ForegroundNormal=245,245,245
 ForegroundPositive=113,247,159
-ForegroundVisited=124,83,207
+ForegroundVisited=145,111,215
 
 [Colors:Window]
 BackgroundAlternate=18,18,18
@@ -108,17 +122,17 @@ BackgroundNormal=16,16,16
 DecorationFocus=61,174,233
 DecorationHover=61,174,233
 ForegroundActive=245,245,245
-ForegroundInactive=120,120,120
+ForegroundInactive=130,130,130
 ForegroundLink=66,133,244
-ForegroundNegative=237,37,78
+ForegroundNegative=239,58,95
 ForegroundNeutral=255,106,0
 ForegroundNormal=245,245,245
 ForegroundPositive=113,247,159
-ForegroundVisited=124,83,207
+ForegroundVisited=145,111,215
 
 [General]
-ColorScheme=BuraqBlack
-Name=Buraq Black
+ColorScheme=BuraqMidnight
+Name=Buraq Midnight
 
 [KDE]
 contrast=4
@@ -129,4 +143,4 @@ activeBlend=245,245,245
 activeForeground=245,245,245
 inactiveBackground=14,14,14
 inactiveBlend=120,120,120
-inactiveForeground=120,120,120
+inactiveForeground=130,130,130

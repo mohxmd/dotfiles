@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 
-# ─────────────────────────────────────────────────────────────
 # WAYBAR LAUNCHER
-# ─────────────────────────────────────────────────────────────
 
 # Prevent race conditions with flock
 exec 200>/tmp/waybar-launch.lock

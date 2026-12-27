@@ -278,9 +278,7 @@ should_link() {
 echo "Profile: $PROFILE"
 echo "Active packages: ${ACTIVE_PACKAGES[*]}"
 
-# ─────────────────────────────────────────────────────────────
-# 1. SHARED PACKAGE (Core shell, git, neovim, CLI tools)
-# ─────────────────────────────────────────────────────────────
+# Shared: shell, git, neovim and CLI tools
 if should_link shared; then
   echo "Linking package: shared"
   link_file_to "$DOTFILES_DIR/shared/.zshrc" "$HOME_DIR/.zshrc" ".zshrc"
@@ -305,7 +303,7 @@ if should_link shared; then
   fi
 
   link_file_to "$DOTFILES_DIR/shared/.config/pgcli" "$HOME_DIR/.config/pgcli" ".config/pgcli"
-  if [[ "$PROFILE" != "server" ]]; then
+  if [[ "$PROFILE" != "server" && "$PROFILE" != "mac" ]]; then
     link_file_to "$DOTFILES_DIR/shared/.config/paru" "$HOME_DIR/.config/paru" ".config/paru"
   fi
   link_file_to "$DOTFILES_DIR/shared/.config/htop" "$HOME_DIR/.config/htop" ".config/htop"
@@ -320,8 +318,10 @@ if should_link shared; then
   if [[ -d "$DOTFILES_DIR/assets/fonts" ]]; then
     link_file_to "$DOTFILES_DIR/assets/fonts" "$HOME_DIR/.local/share/fonts/dotfiles-fonts" ".local/share/fonts/dotfiles-fonts"
   fi
-  if [[ "$PROFILE" != "server" && "$PROFILE" != "minimal" ]]; then
+  if [[ "$PROFILE" != "server" && "$PROFILE" != "minimal" && "$PROFILE" != "wsl" ]]; then
     link_file_to "$DOTFILES_DIR/shared/.config/cava" "$HOME_DIR/.config/cava" ".config/cava"
+  fi
+  if [[ "$PROFILE" == "hyprland" || "$PROFILE" == "kde" || "$PROFILE" == "gnome" ]]; then
     link_file_to "$DOTFILES_DIR/shared/.config/obs-studio" "$HOME_DIR/.config/obs-studio" ".config/obs-studio"
     link_file_to "$DOTFILES_DIR/shared/.config/vesktop" "$HOME_DIR/.config/vesktop" ".config/vesktop"
     link_file_to "$DOTFILES_DIR/shared/.config/MangoHud" "$HOME_DIR/.config/MangoHud" ".config/MangoHud"
@@ -335,9 +335,7 @@ if should_link shared; then
   fi
 fi
 
-# ─────────────────────────────────────────────────────────────
-# 2. HYPRLAND PACKAGE (Wayland environment)
-# ─────────────────────────────────────────────────────────────
+# Hyprland
 if should_link hypr; then
   echo "Linking package: hypr"
   link_file_to "$DOTFILES_DIR/hypr/.config/hypr" "$HOME_DIR/.config/hypr" ".config/hypr"
@@ -351,7 +349,7 @@ if should_link hypr; then
   link_file_to "$DOTFILES_DIR/hypr/.config/xsettingsd" "$HOME_DIR/.config/xsettingsd" ".config/xsettingsd"
   link_file_to "$DOTFILES_DIR/hypr/.config/gtk-3.0" "$HOME_DIR/.config/gtk-3.0" ".config/gtk-3.0"
   link_file_to "$DOTFILES_DIR/hypr/.config/gtk-4.0" "$HOME_DIR/.config/gtk-4.0" ".config/gtk-4.0"
-  link_file_to "$DOTFILES_DIR/hypr/.config/dolphinrc" "$HOME_DIR/.config/dolphinrc" ".config/dolphinrc"
+  copy_file_to "$DOTFILES_DIR/hypr/.config/dolphinrc" "$HOME_DIR/.config/dolphinrc" ".config/dolphinrc"
   link_file_to "$DOTFILES_DIR/hypr/.config/xdg-desktop-portal/portals.conf" \
                "$HOME_DIR/.config/xdg-desktop-portal/portals.conf" \
                ".config/xdg-desktop-portal/portals.conf"
@@ -362,7 +360,7 @@ if should_link hypr; then
   if [[ "$DRY_RUN" != "true" ]]; then
     if ! command -v matugen >/dev/null 2>&1; then
       echo "ERROR: 'matugen' is not installed! It is required to generate dynamic color themes." >&2
-      echo "Please install matugen (e.g., 'paru -S matugen' or run ./hypr/install-packages.sh) and re-run setup.sh." >&2
+      echo "Please install matugen (e.g., 'sudo pacman -S matugen' or run ./run hyprland) and re-run setup.sh." >&2
       exit 1
     fi
   fi
@@ -419,33 +417,37 @@ if should_link hypr; then
   fi
 fi
 
-# ─────────────────────────────────────────────────────────────
-# 3. KDE PLASMA PACKAGE
-# ─────────────────────────────────────────────────────────────
+# KDE Plasma
 if should_link kde; then
   echo "Linking package: kde"
   copy_file_to "$DOTFILES_DIR/kde/.config/kwinrc" "$HOME_DIR/.config/kwinrc" ".config/kwinrc"
   copy_file_to "$DOTFILES_DIR/kde/.config/kwinrulesrc" "$HOME_DIR/.config/kwinrulesrc" ".config/kwinrulesrc"
   copy_file_to "$DOTFILES_DIR/kde/.config/kglobalshortcutsrc" "$HOME_DIR/.config/kglobalshortcutsrc" ".config/kglobalshortcutsrc"
-  link_file_to "$DOTFILES_DIR/kde/.config/baloofilerc" "$HOME_DIR/.config/baloofilerc" ".config/baloofilerc"
-  link_file_to "$DOTFILES_DIR/kde/.config/krunnerrc" "$HOME_DIR/.config/krunnerrc" ".config/krunnerrc"
-  link_file_to "$DOTFILES_DIR/kde/.config/dolphinrc" "$HOME_DIR/.config/dolphinrc" ".config/dolphinrc"
+  copy_file_to "$DOTFILES_DIR/kde/.config/baloofilerc" "$HOME_DIR/.config/baloofilerc" ".config/baloofilerc"
+  copy_file_to "$DOTFILES_DIR/kde/.config/krunnerrc" "$HOME_DIR/.config/krunnerrc" ".config/krunnerrc"
+  copy_file_to "$DOTFILES_DIR/kde/.config/dolphinrc" "$HOME_DIR/.config/dolphinrc" ".config/dolphinrc"
   copy_file_to "$DOTFILES_DIR/kde/.local/state/dolphinstaterc" "$HOME_DIR/.local/state/dolphinstaterc" ".local/state/dolphinstaterc"
   copy_file_to "$DOTFILES_DIR/kde/.config/kdeglobals" "$HOME_DIR/.config/kdeglobals" ".config/kdeglobals"
-  link_file_to "$DOTFILES_DIR/kde/.config/breezerc" "$HOME_DIR/.config/breezerc" ".config/breezerc"
-  link_file_to "$DOTFILES_DIR/kde/.config/baloofileinformationrc" \
+  copy_file_to "$DOTFILES_DIR/kde/.config/breezerc" "$HOME_DIR/.config/breezerc" ".config/breezerc"
+  copy_file_to "$DOTFILES_DIR/kde/.config/baloofileinformationrc" \
                "$HOME_DIR/.config/baloofileinformationrc" \
                ".config/baloofileinformationrc"
 
   copy_file_to "$DOTFILES_DIR/kde/.config/plasma-org.kde.plasma.desktop-appletsrc" \
                "$HOME_DIR/.config/plasma-org.kde.plasma.desktop-appletsrc" \
                ".config/plasma-org.kde.plasma.desktop-appletsrc"
+  copy_file_to "$DOTFILES_DIR/kde/.config/plasmashellrc" "$HOME_DIR/.config/plasmashellrc" ".config/plasmashellrc"
   link_file_to "$DOTFILES_DIR/kde/.local/bin/fix-hdmi-audio" "$HOME_DIR/.local/bin/fix-hdmi-audio" ".local/bin/fix-hdmi-audio"
   link_file_to "$DOTFILES_DIR/kde/.local/share/plasma" "$HOME_DIR/.local/share/plasma" ".local/share/plasma"
   link_file_to "$DOTFILES_DIR/kde/.local/share/color-schemes" "$HOME_DIR/.local/share/color-schemes" ".local/share/color-schemes"
   link_file_to "$DOTFILES_DIR/kde/.local/share/konsole" "$HOME_DIR/.local/share/konsole" ".local/share/konsole"
   if [[ "$DRY_RUN" != "true" ]] && command -v kwriteconfig6 >/dev/null 2>&1; then
     kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile Buraq.profile
+  fi
+  # Only on a fresh setup, so a scheme picked later is kept
+  if [[ "$DRY_RUN" != "true" ]] && command -v plasma-apply-colorscheme >/dev/null 2>&1 &&
+    [[ -z "$(kreadconfig6 --file kdeglobals --group Colors:Window --key BackgroundNormal)" ]]; then
+    XDG_CONFIG_DIRS=/etc/xdg QT_QPA_PLATFORM=offscreen plasma-apply-colorscheme BuraqDark
   fi
   # The packaged VS Code launcher does not list itself for folders
   if [[ "$DRY_RUN" != "true" ]] && command -v code >/dev/null 2>&1 && command -v kwriteconfig6 >/dev/null 2>&1; then
@@ -477,9 +479,7 @@ if should_link kde; then
   done
 fi
 
-# ─────────────────────────────────────────────────────────────
-# 4. CODE / DEV PACKAGE (VS Code & VSCodium configuration)
-# ─────────────────────────────────────────────────────────────
+# VS Code and VSCodium
 if should_link code; then
   echo "Linking package: code"
   if [[ "$PROFILE" == "mac" ]]; then
@@ -510,9 +510,7 @@ if should_link code; then
   fi
 fi
 
-# ─────────────────────────────────────────────────────────────
-# 5. BROKEN SYMLINK AUDIT
-# ─────────────────────────────────────────────────────────────
+# Broken symlinks
 check_broken_symlinks() {
   local dirs=("$HOME_DIR/.config" "$HOME_DIR/.local/bin" "$HOME_DIR/.local/share/applications")
   local broken=()

@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 
-# ─────────────────────────────────────────────────────────────
 # ROFI WALLPAPER PICKER
 # Selects a wallpaper from dotfiles assets/wallpapers
-# ─────────────────────────────────────────────────────────────
 
 set -euo pipefail
 

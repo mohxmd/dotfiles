@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
-# ==============================================================================
 # Arch Linux VPS Bootstrap
 # Purpose: Provision a lean, production-grade Arch Linux VPS environment.
 # Target: Headless Arch Linux VPS / Server
 # Profile: server (Dotfiles: zsh, starship, neovim, docker aliases)
-# ==============================================================================
 
 set -euo pipefail
 

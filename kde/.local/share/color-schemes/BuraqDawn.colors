@@ -24,13 +24,13 @@ BackgroundNormal=230,235,240
 DecorationFocus=40,110,160
 DecorationHover=40,110,160
 ForegroundActive=0,0,0
-ForegroundInactive=132,145,165
+ForegroundInactive=93,107,127
 ForegroundLink=40,110,160
 ForegroundNegative=200,40,30
-ForegroundNeutral=200,140,20
+ForegroundNeutral=140,98,14
 ForegroundNormal=35,40,50
 ForegroundPositive=38,110,80
-ForegroundVisited=140,95,170
+ForegroundVisited=132,87,163
 
 [Colors:Complementary]
 BackgroundAlternate=244,247,251
@@ -38,13 +38,13 @@ BackgroundNormal=244,247,251
 DecorationFocus=40,110,160
 DecorationHover=40,110,160
 ForegroundActive=0,0,0
-ForegroundInactive=132,145,165
+ForegroundInactive=93,107,127
 ForegroundLink=40,110,160
 ForegroundNegative=200,40,30
-ForegroundNeutral=200,140,20
+ForegroundNeutral=140,98,14
 ForegroundNormal=35,40,50
 ForegroundPositive=38,110,80
-ForegroundVisited=140,95,170
+ForegroundVisited=132,87,163
 
 [Colors:Header]
 BackgroundAlternate=244,247,251
@@ -52,13 +52,27 @@ BackgroundNormal=244,247,251
 DecorationFocus=40,110,160
 DecorationHover=40,110,160
 ForegroundActive=0,0,0
-ForegroundInactive=132,145,165
+ForegroundInactive=93,107,127
 ForegroundLink=40,110,160
 ForegroundNegative=200,40,30
-ForegroundNeutral=200,140,20
+ForegroundNeutral=140,98,14
 ForegroundNormal=35,40,50
 ForegroundPositive=38,110,80
-ForegroundVisited=140,95,170
+ForegroundVisited=132,87,163
+
+[Colors:Header][Inactive]
+BackgroundAlternate=244,247,251
+BackgroundNormal=244,247,251
+DecorationFocus=40,110,160
+DecorationHover=40,110,160
+ForegroundActive=0,0,0
+ForegroundInactive=93,107,127
+ForegroundLink=40,110,160
+ForegroundNegative=200,40,30
+ForegroundNeutral=140,98,14
+ForegroundNormal=35,40,50
+ForegroundPositive=38,110,80
+ForegroundVisited=132,87,163
 
 [Colors:Selection]
 BackgroundAlternate=70,130,180
@@ -67,11 +81,11 @@ DecorationFocus=40,110,160
 DecorationHover=40,110,160
 ForegroundActive=255,255,255
 ForegroundInactive=244,247,251
-ForegroundLink=200,140,20
-ForegroundNegative=200,40,30
-ForegroundNeutral=200,140,20
+ForegroundLink=237,184,77
+ForegroundNegative=242,175,171
+ForegroundNeutral=237,184,77
 ForegroundNormal=255,255,255
-ForegroundPositive=38,110,80
+ForegroundPositive=121,209,172
 ForegroundVisited=244,247,251
 
 [Colors:Tooltip]
@@ -80,13 +94,13 @@ BackgroundNormal=244,247,251
 DecorationFocus=40,110,160
 DecorationHover=40,110,160
 ForegroundActive=0,0,0
-ForegroundInactive=132,145,165
+ForegroundInactive=93,107,127
 ForegroundLink=40,110,160
 ForegroundNegative=200,40,30
-ForegroundNeutral=200,140,20
+ForegroundNeutral=140,98,14
 ForegroundNormal=35,40,50
 ForegroundPositive=38,110,80
-ForegroundVisited=140,95,170
+ForegroundVisited=132,87,163
 
 [Colors:View]
 BackgroundAlternate=235,240,245
@@ -94,13 +108,13 @@ BackgroundNormal=244,247,251
 DecorationFocus=40,110,160
 DecorationHover=40,110,160
 ForegroundActive=0,0,0
-ForegroundInactive=132,145,165
+ForegroundInactive=93,107,127
 ForegroundLink=40,110,160
 ForegroundNegative=200,40,30
-ForegroundNeutral=200,140,20
+ForegroundNeutral=140,98,14
 ForegroundNormal=35,40,50
 ForegroundPositive=38,110,80
-ForegroundVisited=140,95,170
+ForegroundVisited=132,87,163
 
 [Colors:Window]
 BackgroundAlternate=235,240,245
@@ -108,17 +122,17 @@ BackgroundNormal=244,247,251
 DecorationFocus=40,110,160
 DecorationHover=40,110,160
 ForegroundActive=0,0,0
-ForegroundInactive=132,145,165
+ForegroundInactive=93,107,127
 ForegroundLink=40,110,160
 ForegroundNegative=200,40,30
-ForegroundNeutral=200,140,20
+ForegroundNeutral=140,98,14
 ForegroundNormal=35,40,50
 ForegroundPositive=38,110,80
-ForegroundVisited=140,95,170
+ForegroundVisited=132,87,163
 
 [General]
-ColorScheme=BuraqLight
-Name=Buraq Light
+ColorScheme=BuraqDawn
+Name=Buraq Dawn
 
 [KDE]
 contrast=4
@@ -129,4 +143,4 @@ activeBlend=35,40,50
 activeForeground=35,40,50
 inactiveBackground=244,247,251
 inactiveBlend=132,145,165
-inactiveForeground=132,145,165
+inactiveForeground=93,107,127

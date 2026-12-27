@@ -30,20 +30,20 @@ git_name="${GIT_USER_NAME:-}"
 git_email="${GIT_USER_EMAIL:-}"
 
 if [[ -z "$git_name" ]]; then
-  git_name="$(git config --global user.name || true)"
+  git_name="$(git config --global --includes user.name || true)"
 fi
 if [[ -z "$git_email" ]]; then
-  git_email="$(git config --global user.email || true)"
+  git_email="$(git config --global --includes user.email || true)"
 fi
 
 if [[ -n "$git_name" ]]; then
-  git config --global user.name "$git_name"
+  git config --file "$HOME/.gitconfig.local" user.name "$git_name"
 else
   echo "[dev] Skipping git user.name (set GIT_USER_NAME to automate)."
 fi
 
 if [[ -n "$git_email" ]]; then
-  git config --global user.email "$git_email"
+  git config --file "$HOME/.gitconfig.local" user.email "$git_email"
 else
   echo "[dev] Skipping git user.email (set GIT_USER_EMAIL to automate)."
 fi

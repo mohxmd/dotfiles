@@ -1,7 +1,5 @@
-[user]
-	name = Mohammed
-	# Set your email: git config --global user.email "you@example.com"
-	email =
+[include]
+	path = ~/.gitconfig.local
 [core]
 	editor = nvim
 [credential "https://github.com"]

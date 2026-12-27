@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 
-# ─────────────────────────────────────────────────────────────
 # WALLPAPER & DYNAMIC COLOR THEME CONTROLLER
 # Sets wallpaper via awww, generates colors via matugen,
 # and reloads UI components.
-# ─────────────────────────────────────────────────────────────
 
 set -euo pipefail
 

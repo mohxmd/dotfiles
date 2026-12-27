@@ -5,30 +5,27 @@ IconSize=16
 IconSize=16
 PreviewSize=22
 
+[General]
+ShowFullPath=true
+ShowToolTips=true
+Version=202
+
 [IconsMode]
 IconSize=48
 PreviewSize=64
 
-[General]
-ShowToolTips=true
-ShowFullPath=true
-Version=202
-
-# Places sidebar icon sizing
-[PlacesPanel]
-IconSize=16
-
 [KFileDialog Settings]
 Places Icons Auto-resize=false
-Places Icons Static Size=22
+Places Icons Static Size=16
 
-# Minimalist layout: hide legacy top menu bar
 [MainWindow]
 MenuBar=Disabled
 
-[Toolbar]
+[MainWindow][Toolbar mainToolBar]
 ToolButtonStyle=IconOnly
 
-# Rich thumbnail preview generation for media, fonts, SVGs, and documents
+[PlacesPanel]
+IconSize=16
+
 [PreviewSettings]
 Plugins=audiothumbnail,comicbookthumbnail,cursorthumbnail,directorythumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,ffmpegthumbs,fontthumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,opendocumentthumbnail,svgthumbnail

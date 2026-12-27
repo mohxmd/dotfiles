@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 
-# ─────────────────────────────────────────────────────────────
 # WAYBAR THEME SWITCHER
 # Interactive Rofi menu to switch between Waybar themes.
-# ─────────────────────────────────────────────────────────────
 
 set -euo pipefail
 
