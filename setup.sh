@@ -427,6 +427,7 @@ if should_link kde; then
   copy_file_to "$DOTFILES_DIR/kde/.config/krunnerrc" "$HOME_DIR/.config/krunnerrc" ".config/krunnerrc"
   copy_file_to "$DOTFILES_DIR/kde/.config/dolphinrc" "$HOME_DIR/.config/dolphinrc" ".config/dolphinrc"
   copy_file_to "$DOTFILES_DIR/kde/.local/state/dolphinstaterc" "$HOME_DIR/.local/state/dolphinstaterc" ".local/state/dolphinstaterc"
+  copy_file_to "$DOTFILES_DIR/kde/.local/state/konsolestaterc" "$HOME_DIR/.local/state/konsolestaterc" ".local/state/konsolestaterc"
   copy_file_to "$DOTFILES_DIR/kde/.config/kdeglobals" "$HOME_DIR/.config/kdeglobals" ".config/kdeglobals"
   copy_file_to "$DOTFILES_DIR/kde/.config/breezerc" "$HOME_DIR/.config/breezerc" ".config/breezerc"
   copy_file_to "$DOTFILES_DIR/kde/.config/baloofileinformationrc" \

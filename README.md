@@ -4,6 +4,12 @@ My personal modular dotfiles for Arch Linux across my machines (KDE Plasma, Hypr
 
 Designed to keep my daily developer environment identical everywhere while keeping secrets and machine-specific setups isolated. Feel free to explore, fork, or adapt anything here for your own setup.
 
+![Neovim and Konsole on KDE Plasma](assets/images/workspace.jpg)
+
+| Desktop | Dolphin |
+| --- | --- |
+| ![KDE Plasma desktop](assets/images/desktop.jpg) | ![Dolphin with the Buraq Dark colors](assets/images/dolphin.jpg) |
+
 ## Structure
 
 ```bash
@@ -20,9 +26,12 @@ dotfiles/
 How I link my configurations depending on the environment:
 
 ```bash
-git clone https://github.com/mohxmd/dotfiles.git ~/dotfiles
+git clone --depth 1 https://github.com/mohxmd/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
+
+> [!WARNING]
+> These are my personal settings. Preview the changes with `./setup.sh --dry-run` first. Existing files are backed up next to the originals as `*.pre-dotfiles-<timestamp>`.
 
 ### On Hyprland:
 
