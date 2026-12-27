@@ -15,6 +15,9 @@ ShowFullPath=true
 Version=202
 
 # Places sidebar icon sizing
+[PlacesPanel]
+IconSize=16
+
 [KFileDialog Settings]
 Places Icons Auto-resize=false
 Places Icons Static Size=22
