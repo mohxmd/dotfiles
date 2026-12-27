@@ -1,6 +1,12 @@
 return {
   "nvim-telescope/telescope.nvim",
-  branch = "0.1.x",
+  version = "*",
+  cmd = "Telescope",
+  keys = {
+    { "<leader>ff", "<cmd>Telescope find_files<CR>", desc = "Find files" },
+    { "<leader>fw", "<cmd>Telescope live_grep<CR>", desc = "Find string in cwd" },
+    { "<leader>fc", "<cmd>Telescope grep_string<CR>", desc = "Find string under cursor in cwd" },
+  },
   dependencies = {
     "nvim-lua/plenary.nvim",
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
@@ -11,10 +17,11 @@ return {
     local actions = require("telescope.actions")
     local defaults = {
       file_ignore_patterns = {
-        "node_modules",
-        "vendor",
-        "build",
-        "%.git",
+        "node_modules/",
+        "vendor/",
+        "^build/",
+        "/build/",
+        "^%.git/",
       },
       path_display = { "smart" },
       mappings = {
@@ -32,12 +39,5 @@ return {
     })
 
     pcall(telescope.load_extension, "fzf")
-
-    local keymap = vim.keymap
-    keymap.set("n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Fuzzy find recent files" })
-    keymap.set("n", "<leader>fw", "<cmd>Telescope live_grep<cr>", { desc = "Find string in cwd" })
-    keymap.set("n", "<leader>fc", "<cmd>Telescope grep_string<cr>", {
-      desc = "Find string under cursor in cwd",
-    })
   end,
 }

@@ -20,6 +20,7 @@ sudo pacman -Syu --needed --noconfirm \
   zsh-autosuggestions \
   zsh-syntax-highlighting \
   neovim \
+  tree-sitter-cli \
   tmux \
   htop \
   docker \

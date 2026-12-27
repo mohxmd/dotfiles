@@ -1,10 +1,28 @@
+local function dap_call(name)
+  return function()
+    require("dap")[name]()
+  end
+end
+
 return {
   "mfussenegger/nvim-dap",
-  dependencies = { "nvim-neotest/nvim-nio" },
+  dependencies = {
+    "rcarriga/nvim-dap-ui",
+    "theHamsta/nvim-dap-virtual-text",
+  },
+  keys = {
+    { "<leader>dc", dap_call("continue"), desc = "Continue" },
+    { "<leader>db", dap_call("toggle_breakpoint"), desc = "Breakpoint" },
+    { "<leader>ds", dap_call("step_over"), desc = "Step over" },
+    { "<leader>di", dap_call("step_into"), desc = "Step into" },
+    { "<leader>do", dap_call("step_out"), desc = "Step out" },
+    { "<leader>dr", dap_call("restart"), desc = "Restart" },
+    { "<leader>dt", dap_call("terminate"), desc = "Terminate" },
+  },
 
   config = function()
     local dap = require("dap")
-    local uv = vim.uv or vim.loop
+    local uv = vim.uv
 
     local function file_exists(path)
       return path and uv.fs_stat(path) ~= nil
@@ -79,9 +97,7 @@ return {
     local lldb_dap = vim.fn.exepath("lldb-dap")
     local codelldb = vim.fn.exepath("codelldb")
 
-    -----------------------------------------------------------------------
     -- Adapter setup
-    -----------------------------------------------------------------------
     if lldb_dap ~= "" then
       dap.adapters.lldb = {
         type = "executable",
@@ -104,9 +120,7 @@ return {
       vim.g.config_dap_adapter_missing = true
     end
 
-    -----------------------------------------------------------------------
     -- Debug configurations for C, C++, Rust
-    -----------------------------------------------------------------------
     local cpp_configurations = {
       {
         name = "Launch",
@@ -137,16 +151,5 @@ return {
     dap.configurations.cpp = cpp_configurations
     dap.configurations.c = cpp_configurations
     dap.configurations.rust = cpp_configurations
-
-    -----------------------------------------------------------------------
-    -- Keybindings
-    -----------------------------------------------------------------------
-    vim.keymap.set("n", "<leader>dc", dap.continue, { desc = "Continue" })
-    vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "Breakpoint" })
-    vim.keymap.set("n", "<leader>ds", dap.step_over, { desc = "Step Over" })
-    vim.keymap.set("n", "<leader>di", dap.step_into, { desc = "Step Into" })
-    vim.keymap.set("n", "<leader>do", dap.step_out, { desc = "Step Out" })
-    vim.keymap.set("n", "<leader>dr", dap.restart, { desc = "Restart" })
-    vim.keymap.set("n", "<leader>dt", dap.terminate, { desc = "Terminate" })
   end,
 }

@@ -9,5 +9,4 @@ return {
   { import = "plugins.debug" },
   { import = "plugins.integration" },
   { import = "plugins.themes" },
-  { import = "plugins.ai" },
 }

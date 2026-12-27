@@ -1,9 +1,6 @@
--- lua/config/tools/include_formatter.lua
 local M = {}
 
------------------------------------------------------------------------
 -- Standard library header allow-list (C + C++ up to C++23)
------------------------------------------------------------------------
 
 local STD_HEADERS = {
   -- C headers
@@ -127,9 +124,7 @@ local function is_std_header(path)
   return base and STD_SET[base] or false
 end
 
------------------------------------------------------------------------
 -- Parsing utilities
------------------------------------------------------------------------
 
 local function parse_include(line)
   local delim, path = line:match('^%s*#include%s*([<"])(.-)([>"])%s*$')
@@ -146,10 +141,6 @@ local function parse_include(line)
     kind = (delim == "<") and "angle" or "quote",
     path = path,
   }
-end
-
-local function is_conditional_directive(line)
-  return line:match("^%s*#%s*(if|ifdef|ifndef|elif|else|endif)%f[%s]") ~= nil
 end
 
 local function conditional_delta(line)
@@ -200,13 +191,7 @@ local function has_noincludeformat_marker(lines)
   return false
 end
 
-local function is_comment(line)
-  return line:match("^%s*//") or line:match("^%s*/%*")
-end
-
------------------------------------------------------------------------
 -- Include block detection
------------------------------------------------------------------------
 
 local function detect_include_block(lines)
   local depth = 0
@@ -217,10 +202,6 @@ local function detect_include_block(lines)
   for i = 1, #lines do
     local line = lines[i]
     local delta = conditional_delta(line)
-
-    if started and is_conditional_directive(line) then
-      return nil
-    end
 
     if not started then
       if depth == 0 then
@@ -237,9 +218,10 @@ local function detect_include_block(lines)
       if inc then
         end_idx = i
         items[#items + 1] = { inc = inc }
-      elseif is_blank(line) or is_comment(line) then
+      elseif is_blank(line) then
         end_idx = i
       else
+        -- Stop at comments too: rewriting past them would delete them.
         break
       end
     end
@@ -261,9 +243,7 @@ local function detect_include_block(lines)
   }
 end
 
------------------------------------------------------------------------
 -- Formatting
------------------------------------------------------------------------
 
 local function normalize_include(kind, path)
   if kind == "angle" then
@@ -365,9 +345,7 @@ local function format_block(bufnr, include_items)
   return out
 end
 
------------------------------------------------------------------------
 -- Entry point
------------------------------------------------------------------------
 
 function M.format(bufnr)
   bufnr = bufnr or vim.api.nvim_get_current_buf()
@@ -391,6 +369,10 @@ function M.format(bufnr)
   local after = lines[block.end_idx + 1]
   if after and not is_blank(after) then
     formatted[#formatted + 1] = ""
+  end
+
+  if vim.deep_equal(formatted, vim.list_slice(lines, block.start_idx, block.end_idx)) then
+    return
   end
 
   vim.api.nvim_buf_set_lines(bufnr, block.start_idx - 1, block.end_idx, false, formatted)

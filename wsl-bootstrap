@@ -39,7 +39,7 @@ sudo pacman -Syu --noconfirm
 echo "[wsl] Installing WSL developer essentials"
 sudo pacman -S --needed --noconfirm \
   systemd sudo git base-devel curl jq unzip rsync openssh ca-certificates \
-  neovim java-runtime-common
+  neovim tree-sitter-cli java-runtime-common
 
 wsl_user="${WSL_USER:-$(id -un)}"
 if [[ ! -f /etc/wsl.conf ]]; then

@@ -59,7 +59,7 @@ return {
           vim.diagnostic.jump({ count = 1 })
         end, "Go to next diagnostic")
         map("n", "K", vim.lsp.buf.hover, "Show documentation under cursor")
-        map("n", "<leader>rs", "<cmd>LspRestart<CR>", "Restart LSP")
+        map("n", "<leader>rs", "<cmd>lsp restart<CR>", "Restart LSP")
 
         local filetype = vim.bo[event.buf].filetype
         local path = vim.api.nvim_buf_get_name(event.buf)
@@ -76,14 +76,16 @@ return {
       end,
     })
 
-    for severity, icon in pairs({ Error = " ", Warn = " ", Hint = "󰠠 ", Info = " " }) do
-      local highlight = "DiagnosticSign" .. severity
-      vim.fn.sign_define(highlight, { text = icon, texthl = highlight, numhl = "" })
-    end
-
     vim.diagnostic.config({
       virtual_text = { prefix = "●", spacing = 2 },
-      signs = true,
+      signs = {
+        text = {
+          [vim.diagnostic.severity.ERROR] = " ",
+          [vim.diagnostic.severity.WARN] = " ",
+          [vim.diagnostic.severity.HINT] = "󰠠 ",
+          [vim.diagnostic.severity.INFO] = " ",
+        },
+      },
       underline = true,
       update_in_insert = false,
       severity_sort = true,

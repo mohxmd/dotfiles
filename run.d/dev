@@ -21,7 +21,8 @@ echo "[dev] Full system upgrade"
 sudo pacman -Syu
 
 echo "[dev] Base developer packages"
-sudo pacman -S --needed git base-devel linux-headers ntfs-3g exfatprogs power-profiles-daemon
+sudo pacman -S --needed git base-devel linux-headers ntfs-3g exfatprogs power-profiles-daemon \
+  neovim tree-sitter-cli stylua ripgrep fd unzip
 
 echo "[dev] Ensure power profile daemon is enabled"
 sudo systemctl enable --now power-profiles-daemon.service

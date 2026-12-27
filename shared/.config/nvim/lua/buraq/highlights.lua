@@ -2,9 +2,7 @@ local M = {}
 
 function M.get(c)
   return {
-    ---------------------------------------------------------------------------
     -- Editor & UI Highlights
-    ---------------------------------------------------------------------------
     Normal = { fg = c.fg, bg = c.bg },
     NormalNC = { fg = c.fg, bg = c.bg },
     NormalFloat = { fg = c.fg_bright, bg = c.bg_float },
@@ -63,9 +61,7 @@ function M.get(c)
     ErrorMsg = { fg = c.diag_error, bold = true },
     WildMenu = { fg = c.bg, bg = c.accent, bold = true },
 
-    ---------------------------------------------------------------------------
     -- Standard Syntax
-    ---------------------------------------------------------------------------
     Comment = { fg = c.fg_comment, italic = true },
 
     Constant = { fg = c.cyan },
@@ -109,9 +105,7 @@ function M.get(c)
     Error = { fg = c.diag_error, bold = true },
     Todo = { fg = c.bg, bg = c.diag_warn, bold = true },
 
-    ---------------------------------------------------------------------------
     -- Treesitter Standard Groups
-    ---------------------------------------------------------------------------
     ["@variable"] = { fg = c.blue },
     ["@variable.builtin"] = { fg = c.red },
     ["@variable.parameter"] = { fg = c.orange, italic = true },
@@ -210,9 +204,7 @@ function M.get(c)
     ["@tag.attribute"] = { fg = c.green },
     ["@tag.delimiter"] = { fg = c.fg_comment },
 
-    ---------------------------------------------------------------------------
     -- LSP Diagnostics
-    ---------------------------------------------------------------------------
     DiagnosticError = { fg = c.diag_error },
     DiagnosticWarn = { fg = c.diag_warn },
     DiagnosticInfo = { fg = c.diag_info },
@@ -243,9 +235,7 @@ function M.get(c)
     DiagnosticSignHint = { fg = c.diag_hint },
     DiagnosticSignOk = { fg = c.diag_ok },
 
-    ---------------------------------------------------------------------------
     -- LSP Semantic Tokens
-    ---------------------------------------------------------------------------
     ["@lsp.type.class"] = { fg = c.blue },
     ["@lsp.type.comment"] = { fg = c.fg_comment, italic = true },
     ["@lsp.type.decorator"] = { fg = c.green },
@@ -263,9 +253,7 @@ function M.get(c)
     ["@lsp.type.typeParameter"] = { fg = c.cyan },
     ["@lsp.type.variable"] = { fg = c.blue },
 
-    ---------------------------------------------------------------------------
     -- Git / Diff
-    ---------------------------------------------------------------------------
     DiffAdd = { fg = c.git_add, bg = c.diff_add_bg },
     DiffChange = { fg = c.git_change, bg = c.diff_change_bg },
     DiffDelete = { fg = c.git_delete, bg = c.diff_delete_bg },
@@ -284,9 +272,7 @@ function M.get(c)
     GitSignsChange = { fg = c.git_change },
     GitSignsDelete = { fg = c.git_delete },
 
-    ---------------------------------------------------------------------------
     -- Plugin: Telescope
-    ---------------------------------------------------------------------------
     TelescopeNormal = { fg = c.fg, bg = c.bg_float },
     TelescopeBorder = { fg = c.border, bg = c.bg_float },
     TelescopeTitle = { fg = c.bg, bg = c.accent, bold = true },
@@ -309,9 +295,7 @@ function M.get(c)
     TelescopeSelectionCaret = { fg = c.accent, bg = c.bg_visual, bold = true },
     TelescopeMatching = { fg = c.accent, bold = true },
 
-    ---------------------------------------------------------------------------
     -- Plugin: NvimTree
-    ---------------------------------------------------------------------------
     NvimTreeNormal = { fg = c.fg, bg = c.bg_dark },
     NvimTreeNormalNC = { fg = c.fg_muted, bg = c.bg_dark },
     NvimTreeWinSeparator = { fg = c.border, bg = c.bg_dark },
@@ -335,9 +319,7 @@ function M.get(c)
     NvimTreeWindowPicker = { fg = c.bg, bg = c.accent, bold = true },
     NvimTreeCursorLine = { bg = c.bg_visual },
 
-    ---------------------------------------------------------------------------
     -- Plugin: nvim-cmp
-    ---------------------------------------------------------------------------
     CmpItemAbbr = { fg = c.fg },
     CmpItemAbbrDeprecated = { fg = c.fg_comment, strikethrough = true },
     CmpItemAbbrMatch = { fg = c.accent, bold = true },
@@ -368,9 +350,7 @@ function M.get(c)
     CmpItemKindOperator = { fg = c.red },
     CmpItemKindTypeParameter = { fg = c.cyan },
 
-    ---------------------------------------------------------------------------
     -- Plugin: Bufferline
-    ---------------------------------------------------------------------------
     BufferLineFill = { bg = c.bg_dark },
     BufferLineBackground = { fg = c.fg_muted, bg = c.bg_dark },
     BufferLineBufferVisible = { fg = c.fg_muted, bg = c.bg_dark },
@@ -386,9 +366,7 @@ function M.get(c)
     BufferLineModifiedVisible = { fg = c.diag_warn, bg = c.bg_dark },
     BufferLineModifiedSelected = { fg = c.diag_warn, bg = c.bg },
 
-    ---------------------------------------------------------------------------
     -- Plugin: Trouble
-    ---------------------------------------------------------------------------
     TroubleNormal = { fg = c.fg, bg = c.bg_dark },
     TroubleText = { fg = c.fg },
     TroubleCount = { fg = c.purple, bold = true },
@@ -396,9 +374,7 @@ function M.get(c)
     TroubleSource = { fg = c.fg_muted },
     TroubleDirectory = { fg = c.blue },
 
-    ---------------------------------------------------------------------------
     -- Plugin: Todo Comments
-    ---------------------------------------------------------------------------
     TodoBgTODO = { fg = c.bg, bg = c.diag_warn, bold = true },
     TodoFgTODO = { fg = c.diag_warn },
     TodoBgWARN = { fg = c.bg, bg = c.diag_warn, bold = true },
@@ -410,9 +386,7 @@ function M.get(c)
     TodoBgPERF = { fg = c.bg, bg = c.purple, bold = true },
     TodoFgPERF = { fg = c.purple },
 
-    ---------------------------------------------------------------------------
     -- Plugin: Render Markdown
-    ---------------------------------------------------------------------------
     RenderMarkdownH1 = { fg = c.red, bold = true },
     RenderMarkdownH2 = { fg = c.yellow, bold = true },
     RenderMarkdownH3 = { fg = c.green, bold = true },
@@ -432,9 +406,7 @@ function M.get(c)
     RenderMarkdownTableHead = { fg = c.fg_bright, bold = true },
     RenderMarkdownTableRow = { fg = c.fg },
 
-    ---------------------------------------------------------------------------
     -- Plugin: DAP UI
-    ---------------------------------------------------------------------------
     DapUIScope = { fg = c.blue, bold = true },
     DapUIType = { fg = c.cyan },
     DapUIValue = { fg = c.fg_bright },
@@ -457,17 +429,13 @@ function M.get(c)
     DapBreakpointCondition = { fg = c.diag_warn },
     DapBreakpointRejected = { fg = c.fg_muted },
 
-    ---------------------------------------------------------------------------
     -- Plugin: Alpha Dashboard
-    ---------------------------------------------------------------------------
     AlphaHeader = { fg = c.accent, bold = true },
     AlphaButtons = { fg = c.blue },
     AlphaShortcut = { fg = c.yellow, bold = true },
     AlphaFooter = { fg = c.fg_comment, italic = true },
 
-    ---------------------------------------------------------------------------
     -- Plugin: Satellite (Scrollbar)
-    ---------------------------------------------------------------------------
     SatelliteBar = { bg = c.bg_visual },
     SatelliteSearch = { fg = c.accent },
     SatelliteDiagnosticError = { fg = c.diag_error },
@@ -475,9 +443,7 @@ function M.get(c)
     SatelliteDiagnosticInfo = { fg = c.diag_info },
     SatelliteDiagnosticHint = { fg = c.diag_hint },
 
-    ---------------------------------------------------------------------------
     -- Dressing / General UI Floats
-    ---------------------------------------------------------------------------
     DressingSelectText = { fg = c.fg_bright },
   }
 end

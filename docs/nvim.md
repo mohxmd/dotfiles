@@ -1,7 +1,7 @@
 # Neovim (Nvim) Quick Reference & Shortcut Guide
 
 > **Leader Key**: `Space` (`<leader>`)  
-> Modern Lua configuration with Mason, LSP, Treesitter, Telescope, Bufferline, and Supermaven.
+> Modern Lua configuration with Mason, LSP, Treesitter, Telescope, and Bufferline.
 
 ---
 
@@ -15,7 +15,8 @@
 | `Alt + h` / `Alt + l` | Move column | Shift line left / right (`mini.move`) |
 | `J` *(visual)* | Shift selection down | Move selected lines down |
 | `K` *(visual)* | Shift selection up | Move selected lines up |
-| `Ctrl + k` / `Ctrl + j` | Quickfix list | Jump to next / previous quickfix item |
+| `Ctrl + h/j/k/l` | Move between splits | Also crosses into tmux panes (vim-tmux-navigator) |
+| `]q` / `[q` | Quickfix list | Jump to next / previous quickfix item |
 | `<leader>k` / `<leader>j` | Location list | Jump to next / previous location item |
 | `<leader>X` | Make executable | Runs `chmod +x %` on current file |
 
@@ -53,6 +54,7 @@
 | :--- | :--- | :--- |
 | `Ctrl + n` | Toggle file tree | Open / close NvimTree sidebar |
 | `<leader>e` | Focus file tree | Jump focus into NvimTree explorer |
+| `r` *(in file tree)* | Rename file | Also updates C/C++ `#include` lines in the project |
 | `<leader>ff` | Find files | Fuzzy search files in workspace (Telescope) |
 | `<leader>fw` | Live grep | Search text across all project files |
 | `<leader>fc` | Search word under cursor | Find occurrences of current word |
@@ -83,22 +85,12 @@
 
 | Shortcut | Action | Description |
 | :--- | :--- | :--- |
-| `<leader>f` | Format buffer | Formats via Conform (Prettier, Stylua, etc.) |
+| `<leader>f` | Format buffer | Formats via Conform (Oxfmt, Prettier, Stylua, etc.) |
 | `<leader>gs` | Git status | Interactive Git status window (Fugitive) |
 
 ---
 
-## 7. AI Code Completion (Supermaven)
-
-| Shortcut | Action | Description |
-| :--- | :--- | :--- |
-| `Tab` *(insert)* | Accept suggestion | Accepts inline AI ghost text completion |
-| `Ctrl + j` *(insert)* | Accept word | Accepts only the next suggested word |
-| `Ctrl + ]` *(insert)* | Dismiss suggestion | Clears the current AI ghost suggestion |
-
----
-
-## 8. Obsidian Notes Integration
+## 7. Obsidian Notes Integration
 
 | Shortcut | Action | Description |
 | :--- | :--- | :--- |
@@ -107,12 +99,13 @@
 | `<leader>oq` | Quick switch | Rapidly switch between vault notes |
 | `<leader>od` | Today's note | Open or create today's daily note |
 | `<leader>ob` | Backlinks | View backlinks for current note |
+| `<leader>oc` | Checkbox | Toggle the checkbox on this line |
 | `<leader>ot` | Template | Insert an Obsidian note template |
 | `<leader>oT` | Table of Contents | View markdown headings TOC |
 
 ---
 
-## 9. Themes & Distraction-Free
+## 8. Themes & Distraction-Free
 
 | Shortcut | Action | Description |
 | :--- | :--- | :--- |
@@ -123,7 +116,7 @@
 
 ---
 
-## 10. Debugger (DAP)
+## 9. Debugger (DAP)
 
 | Shortcut | Action | Description |
 | :--- | :--- | :--- |

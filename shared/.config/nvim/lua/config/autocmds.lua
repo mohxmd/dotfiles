@@ -3,7 +3,7 @@ local group = vim.api.nvim_create_augroup("ConfigCore", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = group,
   callback = function()
-    vim.highlight.on_yank({ higroup = "IncSearch", timeout = 40 })
+    vim.hl.on_yank({ higroup = "IncSearch", timeout = 40 })
   end,
 })
 
@@ -16,13 +16,17 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
     -- Markdown and text files may intentionally use trailing spaces for hard
     -- line breaks. Do not silently change those files on save.
-    if not vim.bo[buffer].modifiable or vim.bo[buffer].readonly or vim.tbl_contains({
-      "diff",
-      "gitcommit",
-      "mail",
-      "markdown",
-      "text",
-    }, filetype) then
+    if
+      not vim.bo[buffer].modifiable
+      or vim.bo[buffer].readonly
+      or vim.tbl_contains({
+        "diff",
+        "gitcommit",
+        "mail",
+        "markdown",
+        "text",
+      }, filetype)
+    then
       return
     end
 

@@ -1,6 +1,6 @@
 local M = {}
 
-local uv = vim.uv or vim.loop
+local uv = vim.uv
 
 local function godot_root_for(path)
   local resolved = vim.fs.normalize(path)

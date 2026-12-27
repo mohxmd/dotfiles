@@ -40,8 +40,6 @@ if vim.fn.executable("tmux-sessionizer") == 1 then
   keymap.set("n", "<M-H>", "<cmd>silent !tmux neww tmux-sessionizer -s 0<CR>", { desc = "Tmux sessionizer new" })
 end
 
-keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz", { desc = "Next quickfix item" })
-keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz", { desc = "Previous quickfix item" })
 keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz", { desc = "Next location item" })
 keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz", { desc = "Previous location item" })
 

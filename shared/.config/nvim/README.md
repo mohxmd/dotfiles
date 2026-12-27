@@ -4,23 +4,13 @@ A focused Neovim setup for day-to-day coding, with fast navigation, LSP-backed e
 
 Requires Neovim 0.12 or newer.
 
-## Showcase
-
-| Start screen | Code editing |
-| --- | --- |
-| ![Start screen](showcase/start_screen.png) | ![Code editing](showcase/code_editing.png) |
-
-| File tree | Theme picker |
-| --- | --- |
-| ![File tree](showcase/file_tree.png) | ![Theme picker](showcase/color_theme_selection.png) |
-
 ## Highlights
 
 - Plugin management through [lazy.nvim](https://github.com/folke/lazy.nvim), bootstrapped automatically on first launch.
 - Fuzzy finding, live grep, references, implementations, and diagnostics through Telescope.
 - LSP setup for TypeScript, C/C++, Lua, Rust, Typst, Haskell, GDScript, and Godot shader files.
 - Completion with `nvim-cmp`, LuaSnip snippets, path suggestions, buffer words, and LSP sources.
-- Formatting through Conform, with project-aware Prettier and Stylua support plus LSP fallback.
+- Formatting through Conform, with Oxfmt, Prettier (for projects that use it) and Stylua plus LSP fallback.
 - Treesitter highlighting for common web, systems, scripting, markdown, Haskell, and Godot filetypes.
 - C/C++/Rust debugging through `nvim-dap`, with LLDB or CodeLLDB auto-detection.
 - A custom theme picker with persisted selection and quick next/previous theme commands.
@@ -31,7 +21,7 @@ Requires Neovim 0.12 or newer.
 Back up your existing config first. If this configuration is part of your dotfiles repository, link it into Neovim's config directory:
 
 ```sh
-ln -s "$PWD/.config/nvim" "${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
+ln -s "$PWD/shared/.config/nvim" "${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
 nvim
 ```
 
@@ -50,7 +40,7 @@ Some features work best when these tools are available on your `PATH`:
 
 - `git`, `make`, and a C compiler for native plugin builds.
 - `tree-sitter-cli` 0.26.1+ for installing the current Treesitter parsers.
-- `stylua` for Lua formatting and `prettier` or `prettierd` for web-file formatting.
+- `stylua` for Lua formatting and `oxfmt`, `prettier` or `prettierd` for web-file formatting.
 - Language servers such as `typescript-language-server`, `clangd`, `rust-analyzer`, `lua-language-server`, `tinymist`, and `haskell-language-server-wrapper`.
 - Go support is optional; install `gopls` later through `:MasonInstall gopls`.
 - `lldb-dap` or `codelldb` for debugging C, C++, and Rust.
@@ -95,5 +85,4 @@ lua/config/              Options, keymaps, theme state, filetype setup
 lua/config/tools/        Small local helper tools
 lua/plugins/             Plugin specifications
 lua/plugins/lsp/         LSP and Mason setup
-showcase/                README screenshots
 ```

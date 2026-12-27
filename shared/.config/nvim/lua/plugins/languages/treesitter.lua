@@ -31,9 +31,11 @@ return {
       "markdown",
       "markdown_inline",
       "prisma",
+      "python",
       "query",
       "rust",
       "svelte",
+      "toml",
       "tsx",
       "typescript",
       "vim",
@@ -48,19 +50,11 @@ return {
 
     vim.treesitter.language.register("haskell", "lhaskell")
 
-    local disabled_filetypes = {
-      markdown = true,
-      markdown_inline = true,
-    }
     local group = vim.api.nvim_create_augroup("ConfigTreesitter", { clear = true })
 
     vim.api.nvim_create_autocmd("FileType", {
       group = group,
       callback = function(args)
-        if disabled_filetypes[vim.bo[args.buf].filetype] then
-          return
-        end
-
         pcall(vim.treesitter.start, args.buf)
       end,
     })
