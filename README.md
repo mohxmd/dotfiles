@@ -69,6 +69,8 @@ cd ~/dotfiles
 
 Most files are symlinked. KDE's own config files (KWin, shortcuts, colors, panels, Dolphin, KRunner), plus `btop`, are copied once because the apps rewrite them. To start again from the repo version, delete the copy and re-run `setup.sh`.
 
+Shortcuts and guides: [KDE](docs/kde.md), [Hyprland](docs/hyprland.md), [Neovim](docs/nvim.md), [VPS](docs/vps.md).
+
 `shared` package includes:
 - `.zshrc` & `.config/zsh`
 - `.config/nvim` (Neovim LSP, Completion, Treesitter, Telescope)
